@@ -9,6 +9,14 @@ header {
   color: white;
   padding: 15px;
 }
+.footer {
+  background: #1F2837;  
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+}
+
 .btn-primary {
   background: #2EC486;
   border: none;
