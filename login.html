@@ -5,27 +5,30 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>
-  <h1>Login</h1>
-</header>
 
-<section class="card">
-  <form method="POST" action="login.php">
-    <label>Email</label>
-    <input type="email" name="email" required>
+<div class="main-container">
+  <div class="left-side">
+    <img src="images/ship_img_2.png" alt="Ship Image" class="ship-img">
+    <img src="images/logo.png" alt="PortPass Logo" class="logo">
+  </div>
 
-    <label>Password</label>
-    <input type="password" name="password" required>
+  <div class="right-side">
+    <form method="POST" action="login.php" class="login-form">
+       <div class="form-group">
+        <h1>Login</h1>
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br>
+      
 
-    <label>Login As</label>
-    <select name="role">
-      <option value="visitor">Visitor</option>
-      <option value="guard">Guard</option>
-      <option value="admin">Admin</option>
-    </select>
+      <label>Password:</label><br>
+      <input type="password" name="password" required><br>
+      </div>
+      <div class="btn-container">
+        <button type="submit" class="btn-primary">Login</button>
+      </div>  
+    </form>
+  </div>
+</div>
 
-    <button type="submit" class="btn-primary">Login</button>
-  </form>
-</section>
 </body>
 </html>

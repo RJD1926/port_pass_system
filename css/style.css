@@ -1,39 +1,101 @@
 body {
   font-family: 'Poppins', sans-serif;
-  background-color: #FAFAF8;
   margin: 0;
   padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #e8ebef;
 }
-header {
-  background: #1F2837;
-  color: white;
-  padding: 15px;
+
+.main-container {
+  display: flex;
+  height: 100vh;
 }
-.footer {
-  background: #1F2837;  
-  color: white;
-  text-align: center;
-  padding: 15px;
-  margin-top: 20px;
+
+
+.left-side {
+  flex: 1;
+  position: relative; 
+}
+
+.ship-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.logo {
+  position: absolute;
+  top: 10px;
+  left: 1px;
+  height: 130px;
+  width: 230px;
+  z-index: 10; 
+}
+
+.right-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right bottom, #b3d9ff, #e6f2ff);
+}
+
+.login-form {
+  background: linear-gradient(to left top, #b3d9ff, #e6f2ff);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  width:80%;
+  max-width: 400px;
+}
+
+
+input, button {
+  width: 90% !important;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
 }
 
 .btn-primary {
-  background: #2EC486;
-  border: none;
-  padding: 10px 20px;
-  color: white;
-  border-radius: 5px;
+  width: 100%;
+  padding: 15px 18px;
+  border:none;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f2e5e5;
+  background: linear-gradient(90deg, #1b5fe0 0%, #0c3f9b 100%);
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  text-align: center;
 }
-.btn-outline-primary {
-  border: 2px solid #2EC486;
-  padding: 10px 20px;
-  color: #2EC486;
-  border-radius: 5px;
+.btn-container {
+  display: flex;
+  justify-content: center; /* centers horizontally */
 }
-.card {
-  background: white;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  border-radius: 8px;
-  padding: 20px;
-  margin: 10px;
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+.form-group input {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 35, 62, 0.12);
+  background: #fbfcff;
+  font-size: 16px;
+  color: #172840;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: #3a8dff;
+  box-shadow: 0 0 0 4px rgba(58, 141, 255, 0.12);
+  
 }
