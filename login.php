@@ -6,6 +6,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
     $password = $_POST['password'];
     $role = $_POST['role'];
+    $name = $_POST['name'];
+    $company_name = $_POST['company_name'];
+    $phone = $_POST['phone'];
+    $address = $_POST['address'];
 
     $sql = "SELECT * FROM users WHERE email='$email' AND role='$role'";
     $result = mysqli_query($conn, $sql);
