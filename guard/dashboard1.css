@@ -1,0 +1,165 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #FAFAF8;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: #1F2837;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.sidebar .logo {
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.sidebar ul li.active {
+  background: #2EC486;
+  border-radius: 5px;
+}
+
+.sidebar ul li i {
+  margin-right: 10px;
+}
+
+.signout {
+  background: #F44336;
+  border: none;
+  color: white;
+  padding: 10px;
+  margin: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Main Content */
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #1F2837;
+}
+
+.page-header p {
+  color: #777;
+  margin: 5px 0 0;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+}
+
+.search-bar {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+select {
+  padding: 8px;
+  border-radius: 5px;
+}
+
+/* Table */
+.table-section h2 {
+  margin-top: 20px;
+  color: #1F2837;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table th {
+  background: #1F2837;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.status.approved {
+  background: #2EC486;
+  color: white;
+}
+
+.status.pending {
+  background: #FFD54F;
+  color: #1F2837;
+}
+
+.action {
+  margin: 0 6px;
+  cursor: pointer;
+}
+
+.edit { color: #2196F3; }
+.approve { color: #2EC486; }
+.delete { color: #F44336; }
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.page {
+  background: #1F2837;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  margin: 0 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.page.active {
+  background: #2EC486;
+}
