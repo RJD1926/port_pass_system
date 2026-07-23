@@ -4,16 +4,15 @@
   <meta charset="UTF-8">
   <title>Check Pass Status - PPMS</title>
   <link rel="stylesheet" href="dashboard1.css">
-  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <div class="container">
-    <!-- Sidebar -->
     <aside class="sidebar">
-      <div class="logo">PPMS</div>
+      <div><img src="../images/logo.png" alt="PortPass Logo" class="logo"></div>
       <ul>
         <li><i class="fas fa-home"></i> Dashboard</li>
-        <li class="active"><i class="fas fa-id-card"></i> Pass Requests</li>
+        <li><i class="fas fa-id-card"></i> Pass Requests</li>
         <li><i class="fas fa-user-shield"></i> Guards</li>
         <li><i class="fas fa-chart-bar"></i> Reports</li>
         <li><i class="fas fa-question-circle"></i> Help</li>
@@ -21,7 +20,6 @@
       <button class="signout"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
     </aside>
 
-    <!-- Main Content -->
     <main class="content">
       <header class="page-header">
         <div>
@@ -30,7 +28,7 @@
         </div>
         <div class="filters">
           <input type="text" placeholder="Search..." class="search-bar">
-          <select>
+          <select class="status-filter">
             <option>Filter Cleared Passes</option>
             <option>Approved</option>
             <option>Pending</option>
@@ -39,7 +37,6 @@
         </div>
       </header>
 
-      <!-- Table -->
       <section class="table-section">
         <h2>Recent Pass Requests</h2>
         <table>
@@ -53,37 +50,22 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Conril Pacis</td>
-              <td>Apr 10, 2023</td>
-              <td>Nov 16, 2023</td>
-              <td><span class="status approved">Approved</span></td>
-              <td>
-                <i class="fas fa-edit action edit"></i>
-                <i class="fas fa-check action approve"></i>
-                <i class="fas fa-trash action delete"></i>
-              </td>
-            </tr>
-            <tr>
-              <td>Visitor Elises</td>
-              <td>Apr 15, 2023</td>
-              <td>Nov 16, 2023</td>
-              <td><span class="status pending">Pending</span></td>
-              <td>
-                <i class="fas fa-edit action edit"></i>
-                <i class="fas fa-check action approve"></i>
-                <i class="fas fa-trash action delete"></i>
-              </td>
-            </tr>
+            <!-- rows will be populated by dashboard.js -->
           </tbody>
         </table>
+
         <div class="pagination">
-          <span>Showing 1–8 items</span>
-          <button class="page active">1</button>
-          <button class="page">›</button>
+          <div class="pagination-info">Showing <span id="showing-count">0</span> items</div>
+          <div class="pagination-controls">
+            <button class="page prev">‹</button>
+            <span class="pages"></span>
+            <button class="page next">›</button>
+          </div>
         </div>
       </section>
     </main>
   </div>
+
+  <script src="dashboard.js"></script>
 </body>
 </html>

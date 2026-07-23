@@ -18,23 +18,30 @@ body {
   flex-direction: column;
   justify-content: space-between;
   padding: 20px 0;
+  position: relative;
 }
 
 .sidebar .logo {
-  font-size: 22px;
-  font-weight: bold;
-  text-align: center;
-  margin-bottom: 20px;
+  position: absolute;
+  top: 10px;
+  left: 1px;
+  height: 130px;
+  width: 230px;
+  z-index: 10;
 }
 
 .sidebar ul {
   list-style: none;
   padding: 0;
+  margin-top: 140px;
 }
 
 .sidebar ul li {
   padding: 12px 20px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .sidebar ul li.active {
@@ -43,7 +50,8 @@ body {
 }
 
 .sidebar ul li i {
-  margin-right: 10px;
+  width: 18px;
+  text-align: center;
 }
 
 .signout {
@@ -60,6 +68,7 @@ body {
 .content {
   flex: 1;
   padding: 20px;
+  overflow-y: auto;
 }
 
 .page-header {
@@ -81,6 +90,7 @@ body {
 .filters {
   display: flex;
   gap: 10px;
+  align-items: center;
 }
 
 .search-bar {
@@ -89,7 +99,7 @@ body {
   border-radius: 5px;
 }
 
-select {
+select.status-filter {
   padding: 8px;
   border-radius: 5px;
 }
@@ -104,24 +114,32 @@ table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
 }
 
-table th {
+table thead th {
   background: #1F2837;
   color: white;
   padding: 12px;
   text-align: left;
 }
 
-table td {
+table tbody td {
   padding: 12px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #eee;
+}
+
+table tbody tr {
+  cursor: pointer;
 }
 
 .status {
   padding: 6px 12px;
   border-radius: 5px;
   font-weight: 500;
+  display: inline-block;
 }
 
 .status.approved {
@@ -132,6 +150,11 @@ table td {
 .status.pending {
   background: #FFD54F;
   color: #1F2837;
+}
+
+.status.denied {
+  background: #F44336;
+  color: white;
 }
 
 .action {
@@ -150,6 +173,16 @@ table td {
   margin-top: 15px;
 }
 
+.pagination-info {
+  color: #555;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .page {
   background: #1F2837;
   color: white;
@@ -162,4 +195,11 @@ table td {
 
 .page.active {
   background: #2EC486;
+}
+
+/* small responsive */
+@media (max-width: 800px) {
+  .container { flex-direction: column; height: auto; }
+  .sidebar { width: 100%; height: auto; position: relative; }
+  .sidebar .logo { position: relative; top: 0; left: 0; }
 }

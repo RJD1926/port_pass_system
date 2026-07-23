@@ -1,0 +1,207 @@
+/* help.css */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #FAFAF8;
+  color: #1F2837;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar (keeps theme consistent) */
+.sidebar {
+  width: 220px;
+  background: #1F2837;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 0;
+  position: relative;
+}
+
+.sidebar .logo {
+  position: absolute;
+  top: 10px;
+  left: 1px;
+  height: 130px;
+  width: 230px;
+  z-index: 10;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 140px;
+}
+
+.sidebar ul li {
+  padding: 12px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar ul li.active {
+  background: #2EC486;
+  border-radius: 5px;
+}
+
+.signout {
+  background: #F44336;
+  border: none;
+  color: white;
+  padding: 10px;
+  margin: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Main content */
+.content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #1F2837;
+}
+
+.page-header p {
+  color: #777;
+  margin: 6px 0 0;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+}
+
+.search-bar {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 260px;
+}
+
+/* Help layout */
+.help-section {
+  margin-top: 20px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.faq-card h2,
+.contact-card h2,
+.guides-card h2 {
+  margin-top: 0;
+  color: #1F2837;
+}
+
+/* Accordion */
+.accordion .accordion-item + .accordion-item { margin-top: 10px; }
+.accordion-toggle {
+  width: 100%;
+  text-align: left;
+  background: #f7f8fa;
+  border: 1px solid #e6e9ee;
+  padding: 12px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #1F2837;
+}
+.accordion-toggle:after {
+  content: '\f107';
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  float: right;
+}
+.accordion-toggle.active:after {
+  content: '\f106';
+}
+.accordion-body {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #eef1f5;
+  margin-top: 8px;
+  display: none;
+  color: #333;
+}
+
+/* Contact form */
+.support-form label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+  color: #333;
+}
+.support-form input,
+.support-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid #e0e4ea;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.form-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.btn {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-primary { background: #2EC486; color: #fff; }
+.btn-secondary { background: #f0f2f5; color: #1F2837; border: 1px solid #e6e9ee; }
+
+.form-status {
+  margin-top: 10px;
+  color: #1F2837;
+}
+
+/* Guides list */
+.guides-list { margin: 0; padding-left: 18px; color: #333; }
+.guides-list li { margin-bottom: 8px; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .help-grid { grid-template-columns: 1fr; }
+  .search-bar { width: 180px; }
+}
