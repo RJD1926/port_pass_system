@@ -9,7 +9,7 @@ body {
   height: 100vh;
 }
 
-/* Sidebar */
+
 .sidebar {
   width: 220px;
   background: #1F2837;
@@ -64,7 +64,7 @@ body {
   cursor: pointer;
 }
 
-/* Main Content */
+
 .content {
   flex: 1;
   padding: 20px;
@@ -104,7 +104,7 @@ select.status-filter {
   border-radius: 5px;
 }
 
-/* Table */
+
 .table-section h2 {
   margin-top: 20px;
   color: #1F2837;
@@ -197,7 +197,7 @@ table tbody tr {
   background: #2EC486;
 }
 
-/* small responsive */
+
 @media (max-width: 800px) {
   .container { flex-direction: column; height: auto; }
   .sidebar { width: 100%; height: auto; position: relative; }

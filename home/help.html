@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PORTPASS — Help</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="help.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo-wrap"><img src="images/logo.png" alt="PortPass" class="logo"></div>
+      <ul class="menu">
+        <li data-key="dashboard">Dashboard</li>
+        <li data-key="pass requests">Pass Requests</li>
+        <li data-key="guards">Guards</li>
+        <li data-key="reports">Reports</li>
+        <li data-key="help">Help</li>
+        <li data-key="about">About</li>
+      </ul>
+      <div class="sidebar-bottom"><a class="btn" href="contactSupport.php">Contact Support</a></div>
+    </aside>
+
+    <main class="main">
+      <section class="center card">
+        <h1>Help & Support</h1>
+        <p class="muted">Find answers, guides, and contact support for PORTPASS.</p>
+
+        <div class="faq card">
+          <details><summary>How do I approve a pass?</summary><p class="muted">Open Pass Requests, click a row and use the approve action. Approved passes show green status.</p></details>
+          <details><summary>How do I mark IN/OUT time?</summary><p class="muted">Open visitor detail page and click "Mark IN Time" or "Mark OUT Time". Times are saved to the database.</p></details>
+          <details><summary>How do I export reports?</summary><p class="muted">Go to Reports, apply filters, then click Export CSV to download the dataset.</p></details>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Contact</h3>
+          <p class="muted">Phone: +91 98765 43210 • Email: support@portpass.example</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="help.js"></script>
+</body>
+</html>

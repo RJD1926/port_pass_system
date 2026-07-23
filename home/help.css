@@ -1,0 +1,16 @@
+:root{--bg:#FAFAF8;--sidebar:#1F2837;--accent:#2EC486;--muted:#777;--card:#fff;--text:#1F2837}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Poppins,sans-serif;background:var(--bg);color:var(--text)}
+.app{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--sidebar);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:18px 0;position:relative}
+.logo-wrap{position:absolute;top:10px;left:1px;height:110px;width:230px;pointer-events:none}
+.menu{list-style:none;padding:0;margin-top:140px}
+.menu li{padding:12px 20px;cursor:pointer}
+.sidebar-bottom{padding:0 18px 18px}
+.btn{display:inline-block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--text);background:#f0f2f5;border:1px solid #e6e9ee}
+.main{flex:1;padding:28px;overflow:auto}
+.center{max-width:900px;margin:24px auto}
+.card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,0.06)}
+.faq details{margin-top:10px}
+summary{font-weight:600;cursor:pointer}
+.muted{color:var(--muted)}

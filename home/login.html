@@ -1,0 +1,61 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PORTPASS — Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" role="navigation">
+      <div class="logo-wrap">
+        <img src="images/ship_img_2.png" alt="PortPass logo" class="logo">
+      </div>
+
+      <ul class="menu">
+        <li data-key="home">Home</li>
+        <li data-key="about">About</li>
+        <li data-key="help">Help</li>
+        <li data-key="login">Login</li>
+        <li data-key="register">Register</li>
+      </ul>
+
+      <div class="sidebar-bottom">
+        <a href="register.html" class="btn primary">Create account</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="auth-card card">
+        <div class="auth-left">
+          <h2>Sign in to PORTPASS</h2>
+          <p class="muted">Secure visitor pass management — guards and visitors sign in here.</p>
+
+          <form id="login-form" class="form">
+            <label class="label">Email or Username</label>
+            <input id="login-username" class="input" placeholder="Email or username" required>
+
+            <label class="label">Password</label>
+            <input id="login-password" class="input" type="password" placeholder="Password" required>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Sign In</button>
+              <a href="register.html" class="link">Register</a>
+            </div>
+
+            <div id="login-status" class="status muted"></div>
+          </form>
+        </div>
+
+        <div class="auth-right">
+          <img src="images/ship_img_2.png" alt="ship" class="side-image">
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
