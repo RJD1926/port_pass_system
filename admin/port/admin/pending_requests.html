@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pending Pass Requests - PortPass Admin</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logo.svg" alt="PortPass Logo" class="logo-img">
+        <span class="brand-name">PortPass</span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-label">Main Navigation</div>
+        <a href="dashboard.html" class="nav-item">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="pending_requests.html" class="nav-item active">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Pending Requests</span>
+          <span class="badge-count amber">4</span>
+        </a>
+        <a href="passes.html" class="nav-item">
+          <i class="fa-solid fa-id-card"></i>
+          <span>All Passes</span>
+        </a>
+        <a href="visitors.html" class="nav-item">
+          <i class="fa-solid fa-users-gear"></i>
+          <span>Visitors</span>
+        </a>
+
+        <div class="menu-label">Account</div>
+        <a href="profile.html" class="nav-item">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>Profile</span>
+        </a>
+        <a href="../login.html" class="nav-item">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div class="avatar">RD</div>
+          <div class="user-info">
+            <span class="user-name">Rudra Dave</span>
+            <span class="user-role">Super Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="tableSearchInput" placeholder="Filter pending requests...">
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="date-widget" id="currentDateWidget">
+            <i class="fa-regular fa-calendar-check"></i> Loading Date...
+          </div>
+          <div class="icon-btn" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="dot-indicator"></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- Page Header Card -->
+        <div class="table-card" style="margin-bottom: 1.5rem;">
+          <div class="table-card-header" style="margin-bottom: 0;">
+            <div class="header-title-group">
+              <h3><i class="fa-solid fa-hourglass-half" style="color: var(--color-warning); margin-right: 0.5rem;"></i> Pending Approval Queue</h3>
+              <p>4 visitor applications awaiting security authorization</p>
+            </div>
+            <div class="table-controls">
+              <span class="badge status-pending" style="font-size: 0.85rem; padding: 0.4rem 1rem;">
+                <span class="badge-dot"></span> 4 Awaiting Action
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending Queue Table -->
+        <section class="table-card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Visitor Info</th>
+                  <th>Request Code</th>
+                  <th>Purpose / Terminal Details</th>
+                  <th>Applied On</th>
+                  <th>Security Status</th>
+                  <th>Action Required</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                <!-- Pending Row 1 -->
+                <tr id="request-row-201" data-status="pending">
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">RD</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Rudra Dave</span>
+                        <span class="visitor-email">rudra.dave@logistics.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="pass-code">PASS-201</span></td>
+                  <td>Container Inspection & Unloading - Pier 4</td>
+                  <td>Jul 24, 2026</td>
+                  <td><span class="badge status-pending"><span class="badge-dot"></span> Pending</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-success btn-sm" onclick="triggerApprovePass('201', 'Rudra Dave', 'PASS-201')">
+                        <i class="fa-solid fa-check"></i> Approve
+                      </button>
+                      <button class="btn btn-danger btn-sm" onclick="triggerRejectPass('201', 'Rudra Dave', 'PASS-201')">
+                        <i class="fa-solid fa-xmark"></i> Reject
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Pending Row 2 (Re-Applied Request) -->
+                <tr id="request-row-202" data-status="pending">
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar" style="background: rgba(245, 158, 11, 0.2); border-color: rgba(245, 158, 11, 0.4); color: var(--color-warning);">RS</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Rajesh Sharma (Re-Applied)</span>
+                        <span class="visitor-email">rajesh.sharma@freight.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="pass-code" style="color: var(--color-warning);">PASS-101-1</span></td>
+                  <td>Updated Vehicle Registration # GJ-01-AB-1234</td>
+                  <td>Jul 24, 2026</td>
+                  <td><span class="badge status-pending"><span class="badge-dot"></span> Pending (Re-apply)</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-success btn-sm" onclick="triggerApprovePass('202', 'Rajesh Sharma', 'PASS-101-1')">
+                        <i class="fa-solid fa-check"></i> Approve
+                      </button>
+                      <button class="btn btn-danger btn-sm" onclick="triggerRejectPass('202', 'Rajesh Sharma', 'PASS-101-1')">
+                        <i class="fa-solid fa-xmark"></i> Reject
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Pending Row 3 -->
+                <tr id="request-row-203" data-status="pending">
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">PM</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Priya Mehta</span>
+                        <span class="visitor-email">priya.mehta@seaport.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="pass-code">PASS-203</span></td>
+                  <td>Electrical Equipment Refueling - Main Control Room</td>
+                  <td>Jul 23, 2026</td>
+                  <td><span class="badge status-pending"><span class="badge-dot"></span> Pending</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-success btn-sm" onclick="triggerApprovePass('203', 'Priya Mehta', 'PASS-203')">
+                        <i class="fa-solid fa-check"></i> Approve
+                      </button>
+                      <button class="btn btn-danger btn-sm" onclick="triggerRejectPass('203', 'Priya Mehta', 'PASS-203')">
+                        <i class="fa-solid fa-xmark"></i> Reject
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Pending Row 4 -->
+                <tr id="request-row-204" data-status="pending">
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">DJ</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Devang Joshi</span>
+                        <span class="visitor-email">devang.joshi@maritime.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="pass-code">PASS-204</span></td>
+                  <td>Customs Verification & Cargo Review</td>
+                  <td>Jul 23, 2026</td>
+                  <td><span class="badge status-pending"><span class="badge-dot"></span> Pending</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-success btn-sm" onclick="triggerApprovePass('204', 'Devang Joshi', 'PASS-204')">
+                        <i class="fa-solid fa-check"></i> Approve
+                      </button>
+                      <button class="btn btn-danger btn-sm" onclick="triggerRejectPass('204', 'Devang Joshi', 'PASS-204')">
+                        <i class="fa-solid fa-xmark"></i> Reject
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="approvePassModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-circle-check"></i> Approve Pass Application</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="pass-detail-summary">
+          <div class="detail-item">
+            <span class="label">Visitor</span>
+            <span class="value" id="approveVisitorName">Rudra Dave</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Pass Code</span>
+            <span class="value" id="approvePassCode">PASS-201</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Valid From Date</label>
+            <input type="date" class="form-control" id="approveValidFrom">
+          </div>
+          <div class="form-group">
+            <label>Valid To Date (Expiry)</label>
+            <input type="date" class="form-control" id="approveValidTo">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-modal-close">Cancel</button>
+        <button class="btn btn-success" onclick="confirmApprovePass()">Issue Pass</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="rejectPassModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--color-danger);"><i class="fa-solid fa-circle-xmark"></i> Reject Application</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="pass-detail-summary">
+          <div class="detail-item">
+            <span class="label">Visitor</span>
+            <span class="value" id="rejectVisitorName">Rudra Dave</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Pass Code</span>
+            <span class="value" id="rejectPassCode">PASS-201</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Rejection Reason</label>
+          <textarea class="form-control" id="rejectReasonInput" placeholder="Specify rejection reason for visitor re-application..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-modal-close">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmRejectPass()">Confirm Rejection</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Gradient for Shield Base -->
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <!-- Accent Cyan Gradient -->
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+
+    <!-- Light Silver Outline -->
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Double Shield Frame -->
+  <path d="M 250 35 
+           C 335 35, 395 65, 405 105 
+           C 405 260, 325 365, 250 400 
+           C 175 365, 95 260, 95 105 
+           C 105 65, 165 35, 250 35 Z" 
+        fill="none" stroke="url(#silverGrad)" stroke-width="18" stroke-linejoin="round"/>
+
+  <!-- Inner Filled Shield Base -->
+  <path d="M 250 50 
+           C 320 50, 375 75, 385 110 
+           C 385 245, 315 345, 250 375 
+           C 185 345, 115 245, 115 110 
+           C 125 75, 180 50, 250 50 Z" 
+        fill="url(#shieldGrad)"/>
+
+  <!-- Crane Structure -->
+  <path d="M 160 190 L 250 115 L 340 190" fill="none" stroke="url(#cyanGrad)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 180 190 L 180 150 L 320 150 L 320 190" fill="none" stroke="url(#cyanGrad)" stroke-width="8"/>
+  <line x1="320" y1="150" x2="320" y2="230" stroke="#CBD5E1" stroke-width="5" stroke-dasharray="6 3"/>
+
+  <!-- Smart Security Microchip Element -->
+  <rect x="225" y="155" width="50" height="60" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="4"/>
+  <rect x="237" y="170" width="26" height="20" rx="3" fill="#E2E8F0" stroke="#0284C7" stroke-width="3"/>
+  <line x1="237" y1="180" x2="263" y2="180" stroke="#0284C7" stroke-width="3"/>
+  <line x1="250" y1="170" x2="250" y2="190" stroke="#0284C7" stroke-width="3"/>
+
+  <!-- Cargo Containers Stack -->
+  <rect x="155" y="230" width="60" height="24" rx="4" fill="#0284C7"/>
+  <rect x="220" y="230" width="60" height="24" rx="4" fill="#38BDF8"/>
+  <rect x="285" y="230" width="60" height="24" rx="4" fill="#0369A1"/>
+  
+  <rect x="185" y="202" width="60" height="25" rx="4" fill="#38BDF8"/>
+  <rect x="255" y="202" width="60" height="25" rx="4" fill="#0284C7"/>
+
+  <!-- Ship Hull Base -->
+  <path d="M 130 260 
+           L 370 260 
+           C 350 320, 300 350, 250 365 
+           C 200 350, 150 320, 130 260 Z" 
+        fill="url(#cyanGrad)"/>
+
+  <!-- Ship Hull Porthole Light -->
+  <circle cx="340" cy="285" r="6" fill="#FFFFFF"/>
+
+  <!-- PortPass Typography (Bold Dark Navy Sans-Serif Text) -->
+  <text x="250" y="465" font-family="'Outfit', 'Inter', sans-serif" font-weight="800" font-size="52" fill="#0F172A" text-anchor="middle" letter-spacing="-1">PortPass</text>
+</svg>

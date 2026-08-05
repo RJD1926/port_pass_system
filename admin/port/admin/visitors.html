@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visitor Management - PortPass Admin</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logo.svg" alt="PortPass Logo" class="logo-img">
+        <span class="brand-name">PortPass</span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-label">Main Navigation</div>
+        <a href="dashboard.html" class="nav-item">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="pending_requests.html" class="nav-item">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Pending Requests</span>
+          <span class="badge-count amber">4</span>
+        </a>
+        <a href="passes.html" class="nav-item">
+          <i class="fa-solid fa-id-card"></i>
+          <span>All Passes</span>
+        </a>
+        <a href="visitors.html" class="nav-item active">
+          <i class="fa-solid fa-users-gear"></i>
+          <span>Visitors</span>
+        </a>
+
+        <div class="menu-label">Account</div>
+        <a href="profile.html" class="nav-item">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>Profile</span>
+        </a>
+        <a href="../login.html" class="nav-item">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div class="avatar">RD</div>
+          <div class="user-info">
+            <span class="user-name">Rudra Dave</span>
+            <span class="user-role">Super Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="tableSearchInput" placeholder="Search Rudra Dave, email or phone...">
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="date-widget" id="currentDateWidget">
+            <i class="fa-regular fa-calendar-check"></i> Loading Date...
+          </div>
+          <div class="icon-btn" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- Visitor Directory Card -->
+        <section class="table-card">
+          <div class="table-card-header">
+            <div class="header-title-group">
+              <h3><i class="fa-solid fa-users-gear" style="color: var(--color-primary); margin-right: 0.5rem;"></i> Visitor Directory & History</h3>
+              <p>Manage registered port visitors, update contact credentials, and inspect pass history</p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Visitor Profile</th>
+                  <th>Phone Contact</th>
+                  <th>Registered Date</th>
+                  <th>Total Passes</th>
+                  <th>Last Activity</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                <!-- Visitor 1: Rudra Dave -->
+                <tr>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">RD</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Rudra Dave</span>
+                        <span class="visitor-email">rudra.dave@logistics.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>+91 98250 12345</td>
+                  <td>Jan 12, 2026</td>
+                  <td><span class="badge status-used"><span class="badge-dot"></span> 8 Passes</span></td>
+                  <td>Apr 10, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Pass History" onclick="triggerVisitorHistory('Rudra Dave', 'rudra.dave@logistics.in')">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                      </button>
+                      <button class="icon-action-btn" style="color: var(--color-primary);" title="Edit Profile" onclick="triggerEditVisitor('Rudra Dave', 'rudra.dave@logistics.in', '+91 98250 12345')">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                      </button>
+                      <button class="icon-action-btn delete-btn" title="Delete Visitor" onclick="confirmDeleteVisitor('Rudra Dave')">
+                        <i class="fa-regular fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Visitor 2: Rajesh Sharma -->
+                <tr>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">RS</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Rajesh Sharma</span>
+                        <span class="visitor-email">rajesh.sharma@freight.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>+91 97129 87654</td>
+                  <td>Feb 04, 2026</td>
+                  <td><span class="badge status-approved"><span class="badge-dot"></span> 14 Passes</span></td>
+                  <td>Jul 24, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Pass History" onclick="triggerVisitorHistory('Rajesh Sharma', 'rajesh.sharma@freight.in')">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                      </button>
+                      <button class="icon-action-btn" style="color: var(--color-primary);" title="Edit Profile" onclick="triggerEditVisitor('Rajesh Sharma', 'rajesh.sharma@freight.in', '+91 97129 87654')">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                      </button>
+                      <button class="icon-action-btn delete-btn" title="Delete Visitor" onclick="confirmDeleteVisitor('Rajesh Sharma')">
+                        <i class="fa-regular fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Visitor 3: Priya Mehta -->
+                <tr>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">PM</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Priya Mehta</span>
+                        <span class="visitor-email">priya.mehta@seaport.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>+91 98980 54321</td>
+                  <td>Mar 19, 2026</td>
+                  <td><span class="badge status-used"><span class="badge-dot"></span> 5 Passes</span></td>
+                  <td>Jul 18, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Pass History" onclick="triggerVisitorHistory('Priya Mehta', 'priya.mehta@seaport.in')">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                      </button>
+                      <button class="icon-action-btn" style="color: var(--color-primary);" title="Edit Profile" onclick="triggerEditVisitor('Priya Mehta', 'priya.mehta@seaport.in', '+91 98980 54321')">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                      </button>
+                      <button class="icon-action-btn delete-btn" title="Delete Visitor" onclick="confirmDeleteVisitor('Priya Mehta')">
+                        <i class="fa-regular fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Visitor 4: Aarav Shah -->
+                <tr>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">AS</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Aarav Shah</span>
+                        <span class="visitor-email">aarav.shah@portlogistics.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>+91 99090 11223</td>
+                  <td>Apr 02, 2026</td>
+                  <td><span class="badge status-approved"><span class="badge-dot"></span> 9 Passes</span></td>
+                  <td>Jul 20, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Pass History" onclick="triggerVisitorHistory('Aarav Shah', 'aarav.shah@portlogistics.in')">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                      </button>
+                      <button class="icon-action-btn" style="color: var(--color-primary);" title="Edit Profile" onclick="triggerEditVisitor('Aarav Shah', 'aarav.shah@portlogistics.in', '+91 99090 11223')">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                      </button>
+                      <button class="icon-action-btn delete-btn" title="Delete Visitor" onclick="confirmDeleteVisitor('Aarav Shah')">
+                        <i class="fa-regular fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- MODAL: Visitor History Modal -->
+  <div class="modal-backdrop" id="visitorHistoryModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-clock-rotate-left"></i> Visitor Pass Request History</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="pass-detail-summary">
+          <div class="detail-item">
+            <span class="label">Visitor</span>
+            <span class="value" id="historyVisitorName">Rudra Dave</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Email</span>
+            <span class="value" id="historyVisitorEmail">rudra.dave@logistics.in</span>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pass Code</th>
+              <th>Visit Details</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pass-code">PASS-101</span></td>
+              <td>Cargo Inspection</td>
+              <td><span class="badge status-approved"><span class="badge-dot"></span> Approved</span></td>
+              <td>Apr 10, 2026</td>
+            </tr>
+            <tr>
+              <td><span class="pass-code">PASS-094</span></td>
+              <td>Container Gate Entrance B</td>
+              <td><span class="badge status-used"><span class="badge-dot"></span> Used</span></td>
+              <td>Mar 22, 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Visitor Modal -->
+  <div class="modal-backdrop" id="editVisitorModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-regular fa-pen-to-square"></i> Edit Visitor Profile</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Full Name / Visitor Name <span class="required">*</span></label>
+          <input type="text" class="form-control" id="editVisitorName">
+        </div>
+        <div class="form-group">
+          <label>Email Address <span class="required">*</span></label>
+          <input type="email" class="form-control" id="editVisitorEmail">
+        </div>
+        <div class="form-group">
+          <label>Phone Contact <span class="required">*</span></label>
+          <input type="text" class="form-control" id="editVisitorPhone">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-modal-close">Cancel</button>
+        <button class="btn btn-primary" onclick="saveVisitorChanges()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

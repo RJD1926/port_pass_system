@@ -1,0 +1,198 @@
+// ==========================================
+// PortPass SCSS Modals & Forms
+// ==========================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(9, 13, 22, 0.82);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+  @include flex-center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all $transition-speed;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+
+    .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 540px;
+  background: $color-bg-card;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: $radius-xl;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  transform: translateY(20px) scale(0.95);
+  transition: transform $transition-speed;
+  overflow: hidden;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+
+  &.modal-lg {
+    max-width: 720px;
+  }
+
+  .modal-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    @include flex-between;
+    background: rgba(15, 23, 42, 0.4);
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: $color-text-white;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+
+      i { color: $color-primary-light; }
+    }
+
+    .close-modal-btn {
+      background: none;
+      border: none;
+      color: $color-text-muted;
+      font-size: 1.25rem;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      @include flex-center;
+      transition: all $transition-speed;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: $color-text-primary;
+      }
+    }
+  }
+
+  .modal-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    @include custom-scrollbar;
+  }
+
+  .modal-footer {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 23, 42, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem;
+  }
+}
+
+// Form Controls
+.form-group {
+  margin-bottom: 1.25rem;
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-text-secondary;
+    margin-bottom: 0.5rem;
+
+    .required {
+      color: $color-danger;
+    }
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: $radius-md;
+    color: $color-text-primary;
+    font-size: 0.9rem;
+    transition: all $transition-speed;
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25);
+    }
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+  }
+
+  textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%94A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+
+    option {
+      background: $color-bg-card;
+      color: $color-text-primary;
+    }
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Pass Detail Cards inside Modal
+.pass-detail-summary {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-md;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+
+    .label {
+      font-size: 0.75rem;
+      color: $color-text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: $color-text-primary;
+      margin-top: 0.2rem;
+    }
+  }
+}

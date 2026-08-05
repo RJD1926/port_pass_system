@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Pass Records - PortPass Admin</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logo.svg" alt="PortPass Logo" class="logo-img">
+        <span class="brand-name">PortPass</span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-label">Main Navigation</div>
+        <a href="dashboard.html" class="nav-item">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="pending_requests.html" class="nav-item">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Pending Requests</span>
+          <span class="badge-count amber">4</span>
+        </a>
+        <a href="passes.html" class="nav-item active">
+          <i class="fa-solid fa-id-card"></i>
+          <span>All Passes</span>
+        </a>
+        <a href="visitors.html" class="nav-item">
+          <i class="fa-solid fa-users-gear"></i>
+          <span>Visitors</span>
+        </a>
+
+        <div class="menu-label">Account</div>
+        <a href="profile.html" class="nav-item">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>Profile</span>
+        </a>
+        <a href="../login.html" class="nav-item">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div class="avatar">RD</div>
+          <div class="user-info">
+            <span class="user-name">Rudra Dave</span>
+            <span class="user-role">Super Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="tableSearchInput" placeholder="Search Rudra Dave, pass code...">
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="date-widget" id="currentDateWidget">
+            <i class="fa-regular fa-calendar-check"></i> Loading Date...
+          </div>
+          <div class="icon-btn" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- Master Passes Table Card -->
+        <section class="table-card">
+          <div class="table-card-header">
+            <div class="header-title-group">
+              <h3><i class="fa-solid fa-id-card" style="color: var(--color-primary); margin-right: 0.5rem;"></i> Master Pass Registry</h3>
+              <p>Complete historical log of all issued, pending, rejected, and used passes with gate audit timestamps</p>
+            </div>
+
+            <div class="table-controls">
+              <div class="tab-pills">
+                <button class="tab-pill active" data-filter="all">All</button>
+                <button class="tab-pill" data-filter="approved">Approved</button>
+                <button class="tab-pill" data-filter="used">Used / Completed</button>
+                <button class="tab-pill" data-filter="rejected">Rejected</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pass Code</th>
+                  <th>Visitor Name</th>
+                  <th>Visit Purpose</th>
+                  <th>Status</th>
+                  <th>Valid Range</th>
+                  <th>Check-In Time</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                <tr data-status="approved">
+                  <td><span class="pass-code">PASS-301</span></td>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">RD</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Rudra Dave</span>
+                        <span class="visitor-email">rudra.dave@logistics.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Container Gate Entry #4</td>
+                  <td><span class="badge status-approved"><span class="badge-dot"></span> Approved</span></td>
+                  <td>Jul 20 - Jul 27, 2026</td>
+                  <td><span style="color: var(--color-success); font-weight: 500;">Jul 24, 08:30 AM</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Audit Trail" onclick="viewPassDetails('301')">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-status="used">
+                  <td><span class="pass-code">PASS-298</span></td>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">RS</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Rajesh Sharma</span>
+                        <span class="visitor-email">rajesh.sharma@freight.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Cargo Offloading & Maintenance</td>
+                  <td><span class="badge status-used"><span class="badge-dot"></span> Used</span></td>
+                  <td>Jul 18 - Jul 19, 2026</td>
+                  <td>Jul 18, 09:15 AM</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Audit Trail" onclick="viewPassDetails('298')">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-status="rejected">
+                  <td><span class="pass-code" style="color: var(--color-danger);">PASS-101</span></td>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">AS</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Aarav Shah</span>
+                        <span class="visitor-email">aarav.shah@portlogistics.in</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Cargo Verification - Dock 3</td>
+                  <td><span class="badge status-rejected"><span class="badge-dot"></span> Rejected</span></td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Rejection Reason" onclick="viewPassDetails('101')">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

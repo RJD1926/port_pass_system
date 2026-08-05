@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Pass Records - PortPass Admin</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logo.svg" alt="PortPass Logo" class="logo-img">
+        <span class="brand-name">PortPass</span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-label">Main Navigation</div>
+        <a href="dashboard.html" class="nav-item">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="pending_requests.html" class="nav-item">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Pending Requests</span>
+          <span class="badge-count amber">4</span>
+        </a>
+        <a href="passes.html" class="nav-item active">
+          <i class="fa-solid fa-id-card"></i>
+          <span>All Passes</span>
+        </a>
+        <a href="visitors.html" class="nav-item">
+          <i class="fa-solid fa-users-gear"></i>
+          <span>Visitor Management</span>
+        </a>
+
+        <div class="menu-label">Account</div>
+        <a href="profile.html" class="nav-item">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>Admin Profile</span>
+        </a>
+        <a href="../login.html" class="nav-item">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div class="avatar">AD</div>
+          <div class="user-info">
+            <span class="user-name">Port Control Officer</span>
+            <span class="user-role">Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="tableSearchInput" placeholder="Search pass code or visitor name...">
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="date-widget" id="currentDateWidget">
+            <i class="fa-regular fa-calendar-check"></i> Loading Date...
+          </div>
+          <div class="icon-btn" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- Master Passes Table Card -->
+        <section class="table-card">
+          <div class="table-card-header">
+            <div class="header-title-group">
+              <h3><i class="fa-solid fa-id-card" style="color: var(--color-primary-light); margin-right: 0.5rem;"></i> Master Pass Registry</h3>
+              <p>Complete historical log of all issued, pending, rejected, and used passes with gate check-in/out audit timestamps</p>
+            </div>
+
+            <div class="table-controls">
+              <div class="tab-pills">
+                <button class="tab-pill active" data-filter="all">All</button>
+                <button class="tab-pill" data-filter="approved">Approved</button>
+                <button class="tab-pill" data-filter="used">Used / Completed</button>
+                <button class="tab-pill" data-filter="rejected">Rejected</button>
+                <button class="tab-pill" data-filter="expired">Expired</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pass Code</th>
+                  <th>Visitor</th>
+                  <th>Visit Details</th>
+                  <th>Status</th>
+                  <th>Valid Range</th>
+                  <th>Check-In Time</th>
+                  <th>Check-Out Time</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                <!-- Row 1: Approved Active Pass -->
+                <tr data-status="approved">
+                  <td><span class="pass-code">PASS-301</span></td>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">DS</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Delta Shipments</span>
+                        <span class="visitor-email">delta@shipments.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Container Gate Entry #4</td>
+                  <td><span class="badge status-approved"><span class="badge-dot"></span> Approved</span></td>
+                  <td>Jul 20 - Jul 27, 2026</td>
+                  <td><span style="color: var(--color-success); font-weight: 500;">Jul 24, 08:30 AM</span></td>
+                  <td><span style="color: var(--color-text-muted);">In Port</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Audit Trail" onclick="viewPassDetails('301')">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Used Pass -->
+                <tr data-status="used">
+                  <td><span class="pass-code">PASS-298</span></td>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">OL</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Oceanic Logistics</span>
+                        <span class="visitor-email">info@oceaniclogistics.org</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Heavy Machinery Offloading</td>
+                  <td><span class="badge status-used"><span class="badge-dot"></span> Used / Completed</span></td>
+                  <td>Jul 18 - Jul 19, 2026</td>
+                  <td>Jul 18, 09:15 AM</td>
+                  <td>Jul 18, 05:40 PM</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Audit Trail" onclick="viewPassDetails('298')">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Rejected Pass with Re-Apply History -->
+                <tr data-status="rejected">
+                  <td><span class="pass-code" style="color: var(--color-danger);">PASS-101</span></td>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">GF</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Global Freight Corp</span>
+                        <span class="visitor-email">contact@globalfreight.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Cargo Verification - Dock 3</td>
+                  <td><span class="badge status-rejected"><span class="badge-dot"></span> Rejected</span></td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Rejection Reason" onclick="viewPassDetails('101')">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Expired Pass -->
+                <tr data-status="expired">
+                  <td><span class="pass-code" style="color: var(--color-neutral);">PASS-188</span></td>
+                  <td>
+                    <div class="visitor-cell">
+                      <div class="visitor-avatar">BC</div>
+                      <div class="visitor-details">
+                        <span class="visitor-name">Blue Wave Cargo</span>
+                        <span class="visitor-email">ops@bluewave.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Fuel Tanker Dispatch</td>
+                  <td><span class="badge status-expired"><span class="badge-dot"></span> Expired</span></td>
+                  <td>Jul 01 - Jul 05, 2026</td>
+                  <td>Jul 02, 10:00 AM</td>
+                  <td>Jul 02, 02:30 PM</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="icon-action-btn view-btn" title="View Audit Trail" onclick="viewPassDetails('188')">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-pagination">
+            <span class="pagination-info">Showing 1 to 4 of 3,355 pass records</span>
+            <div class="pagination-btns">
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- View Pass Details Modal -->
+  <div class="modal-backdrop" id="viewPassDetailModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-id-card"></i> Pass Audit & Check-In Log</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="pass-detail-summary">
+          <div class="detail-item">
+            <span class="label">Pass Code</span>
+            <span class="value">PASS-301</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Status</span>
+            <span class="value" style="color: var(--color-success);">Approved / Active</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Visitor</span>
+            <span class="value">Delta Shipments</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Valid Dates</span>
+            <span class="value">Jul 20, 2026 to Jul 27, 2026</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Guard Check-In</span>
+            <span class="value">Jul 24, 2026 - 08:30 AM (Gate B Guard #14)</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Guard Check-Out</span>
+            <span class="value">Pending Exit</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

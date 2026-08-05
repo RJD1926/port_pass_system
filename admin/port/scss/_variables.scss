@@ -1,0 +1,55 @@
+// ==========================================
+// PortPass SCSS Variables & Exact Color Grade Tokens
+// (Derived directly from reference UI/UX mockup)
+// ==========================================
+
+// Color Palette (Light Canvas Dashboard + Dark Sidebar Theme)
+$color-bg-dark: #F8FAFC;
+$color-bg-main: #F1F5F9;
+$color-bg-card: #FFFFFF;
+$color-bg-hover: #E2E8F0;
+$color-sidebar: #090D16;
+
+// Text Colors
+$color-text-primary: #0F172A;
+$color-text-secondary: #475569;
+$color-text-muted: #64748B;
+$color-text-white: #FFFFFF;
+
+// Brand & Accent Colors (Exact Mockup Blue Palette)
+$color-primary: #0284C7;
+$color-primary-light: #38BDF8;
+$color-primary-dark: #0369A1;
+$color-secondary: #06B6D4;
+
+// Status Colors
+$color-success: #10B981;
+$color-success-bg: #ECFDF5;
+$color-warning: #F59E0B;
+$color-warning-bg: #FFFBEB;
+$color-danger: #EF4444;
+$color-danger-bg: #FEF2F2;
+$color-info: #3B82F6;
+$color-info-bg: #EFF6FF;
+$color-neutral: #64748B;
+$color-neutral-bg: #F8FAFC;
+
+// Statistics Cards Gradients (Exact Colors from Mockup Screenshot)
+$gradient-card-1: linear-gradient(135deg, #0284C7 0%, #06B6D4 100%); // Total Visitors (Cyan)
+$gradient-card-2: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%); // Pending Requests (Navy/Blue)
+$gradient-card-3: linear-gradient(135deg, #059669 0%, #10B981 100%); // Approved Passes (Teal)
+$gradient-card-4: linear-gradient(135deg, #0284C7 0%, #38BDF8 100%); // Active Guards (Sky Blue)
+$gradient-welcome: linear-gradient(135deg, #0F172A 0%, #1E293B 40%, #0284C7 100%);
+
+// Glassmorphism Token for Light & Dark Containers
+$glass-bg-light: rgba(255, 255, 255, 0.85);
+$glass-border-light: 1px solid rgba(226, 232, 240, 0.8);
+$glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+
+// Typography
+$font-family-base: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+// Dimensions
+$sidebar-width: 260px;
+$header-height: 74px;
+$transition-speed: 0.25s ease-in-out;

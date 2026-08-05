@@ -1,0 +1,412 @@
+/* Port Pass Management System - Custom Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #0B2545;      /* Deep Navy Blue */
+    --secondary-color: #134074;    /* Sea Blue */
+    --accent-color: #00B4D8;       /* Bright Teal/Cyan */
+    --accent-dark: #0077B6;        /* Darker Accent */
+    --bg-light: #F8FAFC;           /* Off-white */
+    --card-shadow: 0 10px 30px rgba(11, 37, 69, 0.05);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: #334155;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header & Navigation */
+.navbar {
+    background-color: var(--primary-color) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff !important;
+}
+
+.navbar-brand span {
+    color: var(--accent-color);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: var(--transition);
+    padding: 0.5rem 1rem !important;
+    border-radius: 6px;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Custom Cards */
+.custom-card {
+    background: #ffffff;
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(11, 37, 69, 0.1);
+}
+
+.card-header-navy {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-bottom: none;
+    padding: 1.25rem;
+    font-weight: 600;
+}
+
+/* Forms Styling */
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 0.625rem 0.85rem;
+    border: 1px solid #E2E8F0;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.15);
+}
+
+.form-label {
+    font-weight: 500;
+    color: #475569;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+.btn-accent {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-accent:hover {
+    background-color: var(--accent-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Dashboard Badges */
+.badge-pending {
+    background-color: #FEF3C7;
+    color: #D97706;
+    font-weight: 600;
+    padding: 0.4em 0.8em;
+    border-radius: 30px;
+}
+
+.badge-approved {
+    background-color: #D1FAE5;
+    color: #059669;
+    font-weight: 600;
+    padding: 0.4em 0.8em;
+    border-radius: 30px;
+}
+
+.badge-rejected {
+    background-color: #FEE2E2;
+    color: #DC2626;
+    font-weight: 600;
+    padding: 0.4em 0.8em;
+    border-radius: 30px;
+}
+
+/* Info Cards on Dashboard */
+.info-box {
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+
+.info-box:hover {
+    transform: scale(1.02);
+}
+
+.info-box-blue {
+    background: linear-gradient(135deg, #134074 0%, #0B2545 100%);
+}
+
+.info-box-teal {
+    background: linear-gradient(135deg, #00B4D8 0%, #0077B6 100%);
+}
+
+.info-box-amber {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+}
+
+.info-box-red {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+}
+
+.info-box-icon {
+    font-size: 2.5rem;
+    opacity: 0.8;
+}
+
+.info-box-content h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.info-box-content p {
+    font-size: 0.9rem;
+    margin: 0;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Footer styling */
+footer {
+    background-color: var(--primary-color);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 2rem 0;
+    margin-top: auto;
+}
+
+footer a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+footer a:hover {
+    color: #ffffff;
+}
+
+/* Pass Layout for Printing */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #print-pass-card, #print-pass-card * {
+        visibility: visible;
+    }
+    #print-pass-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 2px solid #000 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #000 !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Dynamic Pass Card Design */
+.pass-id-card {
+    border: 2px dashed #CBD5E1;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    background-color: #FFFFFF;
+}
+
+.pass-id-card.approved {
+    border-color: #10B981;
+}
+
+.pass-id-card.pending {
+    border-color: #F59E0B;
+}
+
+.pass-id-card.rejected {
+    border-color: #EF4444;
+}
+
+.watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 4rem;
+    font-weight: 900;
+    opacity: 0.05;
+    pointer-events: none;
+    text-transform: uppercase;
+}
+
+.watermark.approved {
+    color: #10B981;
+}
+
+.watermark.pending {
+    color: #F59E0B;
+}
+
+.watermark.rejected {
+    color: #EF4444;
+}
+
+/* Glassmorphism & Modern UI Enhancements */
+.glassmorphism-bg {
+    background-color: #F8FAFC;
+    background-image: 
+        radial-gradient(at 100% 0%, rgba(186, 230, 253, 0.4) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(224, 242, 254, 0.4) 0px, transparent 50%);
+}
+
+.glass-login-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 15px 35px rgba(11, 37, 69, 0.08) !important;
+}
+
+.bg-white-opacity-40 {
+    background-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.bg-white-opacity-10 {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.border-white-opacity-10 {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.border-white-opacity-20 {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.border-white-opacity-40 {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.bg-dark-navy {
+    background-color: #0B2545 !important;
+}
+
+.bg-info-light {
+    background-color: rgba(0, 180, 216, 0.1) !important;
+}
+
+.bg-teal-light {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+}
+
+.bg-amber-light {
+    background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #0077B6 0%, #00B4D8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hover-scale {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-scale:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-outline-navy {
+    color: #0B2545;
+    border-color: #0B2545;
+}
+
+.btn-outline-navy:hover {
+    color: #FFFFFF;
+    background-color: #0B2545;
+}
+
+/* Animations */
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 15s linear infinite;
+}
+
+/* Sidebar Styling for Portal */
+.nav-pills .nav-link {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-pills .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF !important;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--accent-color) !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
+
+/* Watermark adjustments */
+.watermark {
+    z-index: 1;
+}
+
+.pass-id-card * {
+    position: relative;
+    z-index: 2;
+}
+
+.pass-id-card .watermark {
+    position: absolute;
+    z-index: 1;
+}
