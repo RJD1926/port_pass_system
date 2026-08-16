@@ -3,11 +3,11 @@
 // Sidebar active mapping and navigation
 (function () {
   const pageMap = {
-    "dashboard": "dashboard1.html",
-    "pass requests": "pass_requests.html",
-    "guards": "guards.html",
-    "reports": "reports.html",
-    "help": "help.html"
+    "dashboard": "dashboard1.php",
+    "pass requests": "pass_requests.php",
+    "guards": "guards.php",
+    "reports": "reports.php",
+    "help": "help.php"
   };
 
   document.querySelectorAll('.sidebar ul li').forEach(item => {

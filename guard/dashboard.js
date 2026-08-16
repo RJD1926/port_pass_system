@@ -135,12 +135,17 @@ filterSelect.addEventListener('change', () => applyFilterAndPagination());
 
 // Auto highlight sidebar active item based on current file
 function setActiveSidebar() {
-  const current = window.location.pathname.split('/').pop();
+  const current = window.location.pathname.split('/').pop().toLowerCase();
+
   document.querySelectorAll('.sidebar ul li').forEach(li => {
     li.classList.remove('active');
     const text = li.textContent.trim().toLowerCase();
+
     if ((text === 'dashboard' && current === 'dashboard1.php') ||
-        (text === 'pass requests' && current === 'pass_requests.html')) {
+        (text === 'pass requests' && current === 'pass_requests.php') ||
+        (text === 'profile' && current === 'profile.php') ||
+        (text === 'reports' && current === 'reports.php') ||
+        (text === 'help' && current === 'help.php')) {
       li.classList.add('active');
     }
   });
@@ -156,16 +161,20 @@ function setActiveSidebar() {
   const pageMap = {
     "dashboard": "dashboard1.php",
     "pass requests": "pass_requests.php",
-    "guards": "guards.php",
+    "profile": "profile.php",
     "reports": "reports.php",
     "help": "help.php"
   };
+
   document.querySelectorAll('.sidebar ul li').forEach(item => {
     item.addEventListener('click', () => {
       document.querySelectorAll('.sidebar ul li').forEach(li => li.classList.remove('active'));
       item.classList.add('active');
       const key = item.textContent.trim().toLowerCase();
-      if (pageMap[key]) window.location.href = pageMap[key];
+      if (pageMap[key]) {
+        // All files are inside guard folder
+        window.location.href = pageMap[key];
+      }
     });
   });
 }

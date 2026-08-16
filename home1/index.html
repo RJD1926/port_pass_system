@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PORTPASS — Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="logo-wrap"><img src="../images/logo.png" alt="PortPass" class="logo"></div>
+      <ul class="menu">
+        <li data-key="dashboard">Dashboard</li>
+        <li data-key="pass requests">Pass Requests</li>
+        <li data-key="guards">Guards</li>
+        <li data-key="reports">Reports</li>
+        <li data-key="help">Help</li>
+        <li data-key="about">About</li>
+      </ul>
+      <div class="sidebar-bottom">
+        <a class="btn primary" id="btn-signin" href="login.html">Sign In</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero card">
+        <div class="hero-left">
+          <h1>Welcome to PORTPASS</h1>
+          <p class="muted">Secure visitor pass management — register, approve, track IN/OUT and generate reports.</p>
+          <div class="actions">
+            <a class="btn primary" href="register.html">Register as Visitor</a>
+            <a class="btn" href="register.html?role=guard">Register as Guard</a>
+            <a class="btn" href="reports.html">View Reports</a>
+          </div>
+        </div>
+        <div class="hero-right card stats">
+          <div class="stat"><div class="stat-num" id="stat-total">—</div><div class="stat-label">Total Passes</div></div>
+          <div class="stat"><div class="stat-num" id="stat-in">—</div><div class="stat-label">Today IN</div></div>
+          <div class="stat"><div class="stat-num" id="stat-out">—</div><div class="stat-label">Today OUT</div></div>
+        </div>
+      </header>
+
+      <section class="center card">
+        <h2>How PORTPASS works</h2>
+        <p class="muted">Visitors register, security approves passes, guards mark IN/OUT times, and admins generate reports. Use the sidebar to navigate.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
