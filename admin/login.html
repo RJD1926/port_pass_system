@@ -192,9 +192,13 @@
             Login
           </button>
 
+          <!-- <div style="text-align: center; margin-top: 1.25rem;">
+            <a href="" style="color: #0284C7; font-weight: 600; font-size: 0.85rem;">Don't have an account? Register here</a>
+          </div> -->
           <div style="text-align: center; margin-top: 1.25rem;">
-            <a href="#" style="color: #0284C7; font-weight: 600; font-size: 0.85rem;">Forgot password?</a>
+             <a id="registerLink" href="#" style="color: #0284C7; font-weight: 600; font-size: 0.85rem; display:none;"> Don't have an account? Register here </a>
           </div>
+
         </form>
 
       </div>
@@ -215,6 +219,23 @@
       if (role === 'admin') emailInput.value = 'admin@portpass.com';
       if (role === 'visitor') emailInput.value = 'visitor@freight.com';
       if (role === 'guard') emailInput.value = 'guard@portpass.com';
+
+
+
+      if (role === 'admin') {
+        registerLink.style.display = 'none'; 
+      }
+      if (role === 'visitor') {
+        
+        registerLink.style.display = 'inline'; 
+        registerLink.href = '../visitor/register.php'; // visitor register page
+      }
+      if (role === 'guard') {
+        emailInput.value = 'guard@portpass.com';
+        registerLink.style.display = 'inline'; 
+        registerLink.href = '../guard/register.html'; // guard register page
+      }
+    
     }
 
     function handleLoginSubmit(e) {
@@ -222,7 +243,8 @@
       showToast(`Authenticated as ${activeRole.toUpperCase()}. Redirecting...`, 'success');
       setTimeout(() => {
         if (activeRole === 'admin') window.location.href = 'admin/dashboard.html';
-        else alert(`Logging into ${activeRole} interface.`);
+        else if (activeRole === 'visitor') window.location.href = '../visitor/visitor/dashboard.php';
+        else if (activeRole === 'guard') window.location.href = '../guard/dashboard1.php';
       }, 1000);
     }
   </script>

@@ -1,4 +1,4 @@
-<?php
+<!-- <?php
 // Include database connection
 require_once 'includes/db_connect.php';
 
@@ -156,4 +156,4 @@ require_once 'includes/header.php';
 <?php
 // Include footer template
 require_once 'includes/footer.php';
-?>
+?> -->

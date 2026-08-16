@@ -8,7 +8,8 @@
 </head>
 <body>
   <div class="container">
-    <aside class="sidebar">
+     <?php include("sidebar.php"); ?>
+    <!-- <aside class="sidebar">
       <div><img src="../images/logo.png" alt="PortPass Logo" class="logo"></div>
       <ul>
         <li><i class="fas fa-home"></i> Dashboard</li>
@@ -18,7 +19,7 @@
         <li><i class="fas fa-question-circle"></i> Help</li>
       </ul>
       <button class="signout"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
-    </aside>
+    </aside> -->
 
     <main class="content">
       <header class="page-header">

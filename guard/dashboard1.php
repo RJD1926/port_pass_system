@@ -7,18 +7,20 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+ 
   <div class="container">
-    <aside class="sidebar">
+     <!-- <?php include("sidebar.php"); ?> -->
+    <!-- <aside class="sidebar">
       <div><img src="../images/logo.png" alt="PortPass Logo" class="logo"></div>
       <ul>
         <li><i class="fas fa-home"></i> Dashboard</li>
         <li><i class="fas fa-id-card"></i> Pass Requests</li>
-        <li><i class="fas fa-user-shield"></i> Guards</li>
+        <li><i class="fas fa-user-shield"></i> Profile</li>
         <li><i class="fas fa-chart-bar"></i> Reports</li>
         <li><i class="fas fa-question-circle"></i> Help</li>
       </ul>
       <button class="signout"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
-    </aside>
+    </aside> -->
 
     <main class="content">
       <header class="page-header">

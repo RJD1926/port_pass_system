@@ -1,0 +1,79 @@
+/* Sidebar Styles */
+.sidebar {
+  width: 220px;
+  background: #1F2837;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 0;
+  position: relative;
+}
+
+.sidebar .logo {
+  position: absolute;
+  top: 10px;
+  left: 1px;
+  height: 130px;
+  width: 230px;
+  z-index: 10;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 140px;
+}
+
+.sidebar ul li {
+  padding: 12px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.3s;
+}
+
+.sidebar ul li.active {
+  background: #2EC486;
+  border-radius: 5px;
+}
+
+.sidebar ul li:hover {
+  background: #374151;
+  border-radius: 5px;
+}
+
+.sidebar ul li i {
+  width: 18px;
+  text-align: center;
+}
+
+.signout {
+  background: #F44336;
+  border: none;
+  color: white;
+  padding: 10px;
+  margin: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.signout:hover {
+  background: #d32f2f;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+  .sidebar .logo {
+    position: relative;
+    top: 0;
+    left: 0;
+  }
+}

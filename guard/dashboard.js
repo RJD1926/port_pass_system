@@ -139,7 +139,7 @@ function setActiveSidebar() {
   document.querySelectorAll('.sidebar ul li').forEach(li => {
     li.classList.remove('active');
     const text = li.textContent.trim().toLowerCase();
-    if ((text === 'dashboard' && current === 'dashboard1.html') ||
+    if ((text === 'dashboard' && current === 'dashboard1.php') ||
         (text === 'pass requests' && current === 'pass_requests.html')) {
       li.classList.add('active');
     }
@@ -154,11 +154,11 @@ function setActiveSidebar() {
 
   // sidebar click navigation mapping
   const pageMap = {
-    "dashboard": "dashboard1.html",
-    "pass requests": "pass_requests.html",
-    "guards": "guards.html",
-    "reports": "reports.html",
-    "help": "help.html"
+    "dashboard": "dashboard1.php",
+    "pass requests": "pass_requests.php",
+    "guards": "guards.php",
+    "reports": "reports.php",
+    "help": "help.php"
   };
   document.querySelectorAll('.sidebar ul li').forEach(item => {
     item.addEventListener('click', () => {
