@@ -13,6 +13,13 @@ $error_message = '';
 $success_message = '';
 $visitor_id = $_SESSION['user_id'];
 
+try {
+    $stmt = $conn->prepare("SELECT name, email FROM users WHERE id = ?");
+    $stmt->execute([$visitor_id]);
+    $visitor = $stmt->fetch(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    die("Error loading visitor details.");
+}
 // Check if form is submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $destination = $_POST['destination'] ?? '';
@@ -133,7 +140,7 @@ require_once '../includes/header.php';
                         </div>
                         <div class="col-md-6">
                             <label class="form-label text-muted small">Email Address</label>
-                            <input type="text" class="form-control bg-light" value="<?php echo htmlspecialchars($_SESSION['user_email']); ?>" readonly>
+                            <input type="text" class="form-control bg-light" value="<?php echo htmlspecialchars($visitor['email']); ?>" readonly>
                         </div>
                     </div>
 
@@ -165,19 +172,19 @@ require_once '../includes/header.php';
                         </div>
                     </div>
 
-                    <div class="row">
+                    <!-- <div class="row"> -->
                         <!-- Start Date -->
-                        <div class="col-md-6 mb-3">
+                        <!-- <div class="col-md-6 mb-3">
                             <label for="start_date" class="form-label text-navy fw-semibold">Pass Start Date <span class="text-danger">*</span></label>
                             <input type="date" class="form-control" id="start_date" name="start_date" required>
-                        </div>
+                        </div> -->
 
                         <!-- End Date -->
-                        <div class="col-md-6 mb-3">
+                        <!-- <div class="col-md-6 mb-3">
                             <label for="end_date" class="form-label text-navy fw-semibold">Pass End Date <span class="text-danger">*</span></label>
                             <input type="date" class="form-control" id="end_date" name="end_date" required>
                         </div>
-                    </div>
+                    </div> -->
 
                     <!-- Purpose of Visit -->
                     <div class="mb-3">

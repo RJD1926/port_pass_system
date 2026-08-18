@@ -1,3 +1,13 @@
+<?php
+require_once '../visitor/includes/db_connect.php';
+// session_start();
+if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'guard') {
+    header("Location: ../home/login.php");
+    exit;
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +19,7 @@
 <body>
  
   <div class="container">
-     <!-- <?php include("sidebar.php"); ?> -->
+     <?php include("sidebar.php"); ?>
     <!-- <aside class="sidebar">
       <div><img src="../images/logo.png" alt="PortPass Logo" class="logo"></div>
       <ul>
@@ -40,7 +50,7 @@
       </header>
 
       <section class="table-section">
-        <h2>Recent Pass Requests</h2>
+        <h2>Recent Pass </h2>
         <table>
           <thead>
             <tr>

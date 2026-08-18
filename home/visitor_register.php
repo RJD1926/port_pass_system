@@ -1,12 +1,12 @@
 <?php
 // Include database connection
-require_once 'includes/db_connect.php';
+require_once '../visitor/includes/db_connect.php';
 
 // Redirect to dashboard if already logged in
-if (isset($_SESSION['user_id'])) {
-    header("Location: visitor/dashboard.php");
-    exit;
-}
+// if (isset($_SESSION['user_id'])) {
+//     header("Location: visitor/dashboard.php");
+//     exit;
+// }
 
 $error_message = '';
 $success_message = '';
@@ -14,19 +14,32 @@ $success_message = '';
 // Check if form is submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Sanitize and validate inputs
-    $full_name = trim($_POST['full_name']);
-    $email = trim($_POST['email']);
-    $phone = trim($_POST['phone']);
+    // $role = $_POST['role'] ?? '';
+    // $full_name = trim($_POST['full_name']);
+    // $email = trim($_POST['email']);
+    // $phone = trim($_POST['phone']);
+    // $gender = $_POST['gender'] ?? '';
+    // $dob = $_POST['dob'] ?? '';
+    // $address = trim($_POST['address']);
+    // $id_proof_type = $_POST['id_proof_type'] ?? '';
+    // $id_proof_number = trim($_POST['id_proof_number']);
+    // $password = $_POST['password'];
+    // $confirm_password = $_POST['confirm_password'];
+    $role = $_POST['role'] ?? '';
+    $full_name = $_POST['full_name'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $phone = $_POST['phone'] ?? '';
     $gender = $_POST['gender'] ?? '';
     $dob = $_POST['dob'] ?? '';
-    $address = trim($_POST['address']);
+    $address = $_POST['address'] ?? '';
     $id_proof_type = $_POST['id_proof_type'] ?? '';
-    $id_proof_number = trim($_POST['id_proof_number']);
-    $password = $_POST['password'];
-    $confirm_password = $_POST['confirm_password'];
+    $id_proof_number = $_POST['id_proof_number'] ?? '';
+    $password = $_POST['password'] ?? '';
+    $confirm_password = $_POST['confirm_password'] ?? '';
+
 
     // Server-side validation
-    if (empty($full_name) || empty($email) || empty($phone) || empty($gender) || empty($dob) || empty($address) || empty($id_proof_type) || empty($id_proof_number) || empty($password)) {
+    if (empty($role) || empty($full_name) || empty($email) || empty($phone) || empty($gender) || empty($dob) || empty($address) || empty($id_proof_type) || empty($id_proof_number) || empty($password)) {
         $error_message = 'All fields are required.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error_message = 'Invalid email address.';
@@ -46,10 +59,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $hashed_password = password_hash($password, PASSWORD_BCRYPT);
 
                 // Insert new user record
-                $insert_query = "INSERT INTO users (name, email, password, phone, gender, dob, address, id_proof_type, id_proof_number, role) 
-                                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'visitor')";
+                $insert_query = "INSERT INTO users (role,name, email, password, phone, gender, dob, address, id_proof_type, id_proof_number) 
+                                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
                 $insert_stmt = $conn->prepare($insert_query);
                 $insert_stmt->execute([
+                    $role,
                     $full_name,
                     $email,
                     $hashed_password,
@@ -63,8 +77,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $success_message = 'Registration successful! You can now log in.';
                 $_SESSION['reg_success'] = $success_message;
-                header("Location: login.php");
-                exit;
+
+                // Role ke hisaab se redirect
+                if ($role === 'visitor') {
+                    header("Location: ../visitor/visitor/dashboard.php");
+                    exit;
+                } elseif ($role === 'guard') {
+                    header("Location: ../guard/dashboard1.php");
+                    exit;
+                } else {
+                    header("Location: visitor_register.php"); // fallback
+                    exit;
+                }
+
             }
         } catch (PDOException $e) {
             $error_message = 'Error occurred during registration. Please try again: ' . $e->getMessage();
@@ -73,8 +98,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Include header template
-require_once 'includes/header.php';
+require_once '../visitor/includes/header.php';
+
 ?>
+
 
 <div class="row align-items-center justify-content-center min-vh-75 py-4">
     <div class="col-12">
@@ -84,9 +111,13 @@ require_once 'includes/header.php';
                 <div class="col-lg-4 d-none d-lg-block position-relative" style="background-image: linear-gradient(rgba(11, 37, 69, 0.85), rgba(19, 64, 116, 0.85)), url('images/port-container-ship.jpg'); background-size: cover; background-position: center;">
                     
                     <div class="position-absolute top-50 start-50 translate-middle text-center text-white w-75 z-index-2">
+                         <div class="logo-light-bg p-2 rounded-3 d-inline-block mb-3 shadow-sm" style="background: rgba(11, 37, 69, 0.9);">
+                                <?php include '../admin/assets/logo.svg'; ?>
+                            </div>
+                    
                         <i class="bi bi-person-plus-fill display-1 text-info mb-3"></i>
                         <h4 class="fw-bold mb-2">Create Account</h4>
-                        <p class="text-white-50 small mb-4">Register in the PORTPASS portal to submit gate clearance requests and print your security passes.</p>
+                        <p class="text-white-50 small mb-4">Register in the PORTPASS portal <!--to submit gate clearance requests and print your security passes.--></p>
                         
                         <div class="border border-white-opacity-20 p-3 rounded-3 text-start bg-white-opacity-5">
                             <h6 class="fw-bold text-info"><i class="bi bi-info-circle me-1"></i>Requirements</h6>
@@ -104,11 +135,9 @@ require_once 'includes/header.php';
                     <div class="w-100 p-4 rounded-4 shadow-lg border border-white-opacity-40 glass-login-card" style="max-width: 720px;">
                         
                         <div class="text-center mb-4 pb-2 border-bottom border-white-opacity-20">
-                            <div class="logo-light-bg p-2 rounded-3 d-inline-block mb-3 shadow-sm" style="background: rgba(11, 37, 69, 0.9);">
-                                <?php include 'includes/logo.php'; ?>
-                            </div>
-                            <h4 class="fw-bold text-navy mb-0">Visitor Registration</h4>
-                            <p class="text-secondary small mt-1">Create your visitor portal account to apply for gate passes</p>
+                           
+                            <h4 class="fw-bold text-navy mb-0">Registration</h4>
+                            <p class="text-secondary small mt-1">Create your portal account </p>
                         </div>
                         
                         <!-- Error Alert -->
@@ -119,9 +148,18 @@ require_once 'includes/header.php';
                             </div>
                         <?php endif; ?>
 
-                        <form action="register.php" method="POST" id="registerForm" class="needs-validation" novalidate>
+                        <form action="visitor_register.php" method="POST" id="registerForm" class="needs-validation" novalidate>
                             <div class="row">
-                                <!-- Column 1 -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="register" class="form-label text-navy fw-semibold">Register AS <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="role" name="role" required>
+                                        <option value="" disabled selected>Select</option>
+                                        <option value="visitor" <?php echo (isset($role) && $role === 'visitor') ? 'selected' : ''; ?>>Visitor</option>
+                                        <option value="guard" <?php echo (isset($role) && $role === 'guard') ? 'selected' : ''; ?>>Security Guard</option>
+                                    </select>
+  
+                                </div>
+                            <!-- Column 1 -->
                                 <div class="col-md-6 mb-3">
                                     <label for="full_name" class="form-label text-navy fw-semibold">Full Name <span class="text-danger">*</span></label>
                                     <div class="input-group">
@@ -211,7 +249,7 @@ require_once 'includes/header.php';
                             </div>
 
                             <div class="d-grid mt-4">
-                                <button type="submit" class="btn btn-accent text-white py-2 fw-semibold shadow-md"><i class="bi bi-check-circle-fill me-2"></i>Submit & Register</button>
+                                <button type="submit" class="btn btn-primary text-white py-2 fw-semibold shadow-md"><i class="bi bi-check-circle-fill me-2"></i>Submit & Register</button>
                             </div>
                         </form>
 
@@ -226,7 +264,7 @@ require_once 'includes/header.php';
     </div>
 </div>
 
-<?php
+<!-- <?php
 // Include footer template
 require_once 'includes/footer.php';
-?>
+?> -->

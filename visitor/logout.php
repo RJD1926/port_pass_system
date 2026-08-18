@@ -24,6 +24,6 @@ session_start();
 $_SESSION['reg_success'] = "You have been logged out successfully.";
 
 // Redirect to login page
-header("Location: login.php");
+header("Location: ../home/login.php");
 exit;
 ?>

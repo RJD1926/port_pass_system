@@ -2,10 +2,10 @@
 // Include database connection
 require_once '../includes/db_connect.php';
 
-Check if user is logged in and is a visitor
+// Check if user is logged in and is a visitor
 if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'visitor') {
     $_SESSION['reg_success'] = "Please log in to access the visitor dashboard.";
-    header("Location: ../../admin/login.html");
+    header("Location: ../../home/login.php");
     exit;
 }
 

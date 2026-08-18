@@ -1,3 +1,52 @@
+
+<?php
+require_once '../../visitor/includes/db_connect.php';
+
+// Handle Approve/Reject actions via AJAX
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    $passId = $_POST['pass_id'];
+    $action = $_POST['action'];
+
+    try {
+        if ($action === 'approve') {
+            $validFrom = $_POST['valid_from'];
+            $validTo   = $_POST['valid_to'];
+            $stmt = $conn->prepare("UPDATE passes SET status = 'Approved', start_date = ?, end_date = ? WHERE id = ?");
+            $stmt->execute([$validFrom, $validTo, $passId]);
+            echo json_encode(['success' => true]);
+            exit;
+        } elseif ($action === 'reject') {
+            $reason = $_POST['reason'];
+            // ✅ Use remarks column for rejection reason
+            $stmt = $conn->prepare("UPDATE passes SET status = 'Rejected', remarks = ? WHERE id = ?");
+            $stmt->execute([$reason, $passId]);
+            echo json_encode(['success' => true]);
+            exit;
+        }
+    } catch (PDOException $e) {
+        echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+        exit;
+    }
+}
+
+// Fetch all pending pass requests for table display
+try {
+    $stmt = $conn->prepare("
+        SELECT p.id, p.pass_number, p.purpose, p.destination, p.start_date, p.end_date, p.vehicle_number, p.status, p.applied_at,
+               u.name, u.email
+        FROM passes p
+        JOIN users u ON p.visitor_id = u.id
+        ORDER BY p.applied_at DESC
+    ");
+    $stmt->execute();
+    $pending_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    die("Error fetching pending requests: " . $e->getMessage());
+}
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +76,7 @@
           <i class="fa-solid fa-chart-pie"></i>
           <span>Dashboard</span>
         </a>
-        <a href="pending_requests.html" class="nav-item active">
+        <a href="pending_requests.php" class="nav-item active">
           <i class="fa-solid fa-clock-rotate-left"></i>
           <span>Pending Requests</span>
           <span class="badge-count amber">4</span>
@@ -95,11 +144,11 @@
           <div class="table-card-header" style="margin-bottom: 0;">
             <div class="header-title-group">
               <h3><i class="fa-solid fa-hourglass-half" style="color: var(--color-warning); margin-right: 0.5rem;"></i> Pending Approval Queue</h3>
-              <p>4 visitor applications awaiting security authorization</p>
+              <p>visitor applications awaiting security authorization</p>
             </div>
             <div class="table-controls">
               <span class="badge status-pending" style="font-size: 0.85rem; padding: 0.4rem 1rem;">
-                <span class="badge-dot"></span> 4 Awaiting Action
+                <span class="badge-dot"></span> Awaiting Action
               </span>
             </div>
           </div>
@@ -120,116 +169,42 @@
                 </tr>
               </thead>
               <tbody>
-
-                <!-- Pending Row 1 -->
-                <tr id="request-row-201" data-status="pending">
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">MD</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Maritime Transport Inc.</span>
-                        <span class="visitor-email">dispatch@maritime-trans.com</span>
-                      </div>
+<?php if (!empty($pending_passes)): ?>
+    <?php foreach ($pending_passes as $pass): ?>
+        <tr id="request-row-<?php echo $pass['id']; ?>" data-status="pending">
+            <td>
+                <div class="visitor-cell">
+                    <div class="visitor-avatar">
+                        <?php echo strtoupper(substr($pass['name'],0,2)); ?>
                     </div>
-                  </td>
-                  <td><span class="pass-code">PASS-201</span></td>
-                  <td>Container Unloading & Inspection - Pier 4</td>
-                  <td>Jul 24, 2026</td>
-                  <td><span class="badge status-pending"><span class="badge-dot"></span> Pending</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="btn btn-success btn-sm" onclick="triggerApprovePass('201', 'Maritime Transport Inc.', 'PASS-201')">
+                    <div class="visitor-details">
+                        <span class="visitor-name"><?php echo htmlspecialchars($pass['name']); ?></span>
+                        <span class="visitor-email"><?php echo htmlspecialchars($pass['email']); ?></span>
+                    </div>
+                </div>
+            </td>
+            <td><span class="pass-code"><?php echo htmlspecialchars($pass['pass_number']); ?></span></td>
+            <td><?php echo htmlspecialchars($pass['purpose'] . " - " . $pass['destination']); ?></td>
+            <td><?php echo date("M d, Y", strtotime($pass['applied_at'])); ?></td>
+            <td><span class="badge status-pending"><span class="badge-dot"></span> <?php echo htmlspecialchars($pass['status']); ?></span></td>
+            <td>
+                <div class="action-btns">
+                    <button class="btn btn-success btn-sm" onclick="triggerApprovePass('<?php echo $pass['id']; ?>','<?php echo htmlspecialchars($pass['name']); ?>','<?php echo htmlspecialchars($pass['pass_number']); ?>')">
                         <i class="fa-solid fa-check"></i> Approve
-                      </button>
-                      <button class="btn btn-danger btn-sm" onclick="triggerRejectPass('201', 'Maritime Transport Inc.', 'PASS-201')">
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="triggerRejectPass('<?php echo $pass['id']; ?>','<?php echo htmlspecialchars($pass['name']); ?>','<?php echo htmlspecialchars($pass['pass_number']); ?>')">
                         <i class="fa-solid fa-xmark"></i> Reject
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+<?php else: ?>
+    <tr><td colspan="6">No pending requests found.</td></tr>
+<?php endif; ?>
+</tbody>
 
-                <!-- Pending Row 2 (Re-Applied Request row with code like 101-1) -->
-                <tr id="request-row-202" data-status="pending">
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar" style="background: rgba(245, 158, 11, 0.2); border-color: rgba(245, 158, 11, 0.4); color: var(--color-warning);">RA</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Re-Apply: Global Freight Corp</span>
-                        <span class="visitor-email">contact@globalfreight.com</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="pass-code" style="color: var(--color-warning);">PASS-101-1</span></td>
-                  <td>Re-submitted with updated Vehicle Reg # TRK-8891</td>
-                  <td>Jul 24, 2026</td>
-                  <td><span class="badge status-pending"><span class="badge-dot"></span> Pending (Re-apply)</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="btn btn-success btn-sm" onclick="triggerApprovePass('202', 'Global Freight Corp (Re-Applied)', 'PASS-101-1')">
-                        <i class="fa-solid fa-check"></i> Approve
-                      </button>
-                      <button class="btn btn-danger btn-sm" onclick="triggerRejectPass('202', 'Global Freight Corp', 'PASS-101-1')">
-                        <i class="fa-solid fa-xmark"></i> Reject
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Pending Row 3 -->
-                <tr id="request-row-203" data-status="pending">
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">AP</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Apex Port Supply</span>
-                        <span class="visitor-email">supplies@apexport.org</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="pass-code">PASS-203</span></td>
-                  <td>Electrical Generator Refueling - Main Control Room</td>
-                  <td>Jul 23, 2026</td>
-                  <td><span class="badge status-pending"><span class="badge-dot"></span> Pending</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="btn btn-success btn-sm" onclick="triggerApprovePass('203', 'Apex Port Supply', 'PASS-203')">
-                        <i class="fa-solid fa-check"></i> Approve
-                      </button>
-                      <button class="btn btn-danger btn-sm" onclick="triggerRejectPass('203', 'Apex Port Supply', 'PASS-203')">
-                        <i class="fa-solid fa-xmark"></i> Reject
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Pending Row 4 -->
-                <tr id="request-row-204" data-status="pending">
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">SK</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Sealand Kyn Logistics</span>
-                        <span class="visitor-email">drivers@sealand.com</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="pass-code">PASS-204</span></td>
-                  <td>Customs Duty Document Verification</td>
-                  <td>Jul 23, 2026</td>
-                  <td><span class="badge status-pending"><span class="badge-dot"></span> Pending</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="btn btn-success btn-sm" onclick="triggerApprovePass('204', 'Sealand Kyn Logistics', 'PASS-204')">
-                        <i class="fa-solid fa-check"></i> Approve
-                      </button>
-                      <button class="btn btn-danger btn-sm" onclick="triggerRejectPass('204', 'Sealand Kyn Logistics', 'PASS-204')">
-                        <i class="fa-solid fa-xmark"></i> Reject
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-
-              </tbody>
+              
             </table>
           </div>
         </section>

@@ -111,20 +111,21 @@ body {
 }
 
 .btn-accent {
-    background-color: var(--accent-color);
+    background: linear-gradient(90deg, #1b5fe0 0%, #0c3f9b 100%);
     color: #ffffff;
     border: none;
-    border-radius: 8px;
-    padding: 0.6rem 1.5rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.8rem;
     font-weight: 600;
-    transition: var(--transition);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(27, 95, 224, 0.4);
 }
 
 .btn-accent:hover {
-    background-color: var(--accent-dark);
-    color: #ffffff;
-    transform: translateY(-1px);
+    background: linear-gradient(90deg, #0c3f9b 0%, #082b6f 100%);
+    transform: translateY(-2px);
 }
+
 
 /* Dashboard Badges */
 .badge-pending {

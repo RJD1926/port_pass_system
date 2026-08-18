@@ -82,105 +82,88 @@ function closeAllModals() {
 // Pass Actions: Approve Modal Launcher
 let currentSelectedPassId = null;
 
+// Approve Modal Launcher
 function triggerApprovePass(passId, visitorName, passCode) {
   currentSelectedPassId = passId;
-  const nameEl = document.getElementById('approveVisitorName');
-  const codeEl = document.getElementById('approvePassCode');
+  document.getElementById('approveVisitorName').textContent = visitorName;
+  document.getElementById('approvePassCode').textContent = passCode;
 
-  if (nameEl) nameEl.textContent = visitorName;
-  if (codeEl) codeEl.textContent = passCode;
-
-  // Pre-fill dates (Today to +7 Days)
   const today = new Date().toISOString().split('T')[0];
-  const nextWeek = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  const nextWeek = new Date(Date.now() + 7*24*60*60*1000).toISOString().split('T')[0];
 
-  const validFromInput = document.getElementById('approveValidFrom');
-  const validToInput = document.getElementById('approveValidTo');
-  if (validFromInput) validFromInput.value = today;
-  if (validToInput) validToInput.value = nextWeek;
+  document.getElementById('approveValidFrom').value = today;
+  document.getElementById('approveValidTo').value = nextWeek;
 
   openModal('approvePassModal');
 }
 
+// Approve Confirm
 function confirmApprovePass() {
-  const validFrom = document.getElementById('approveValidFrom')?.value;
-  const validTo = document.getElementById('approveValidTo')?.value;
+  const validFrom = document.getElementById('approveValidFrom').value;
+  const validTo   = document.getElementById('approveValidTo').value;
 
-  if (!validFrom || !validTo) {
-    showToast('Please select valid start and expiry dates.', 'danger');
-    return;
-  }
-
-  // Find row in table and update status
-  if (currentSelectedPassId) {
-    const row = document.getElementById(`request-row-${currentSelectedPassId}`);
-    if (row) {
-      const statusBadge = row.querySelector('.badge');
-      if (statusBadge) {
-        statusBadge.className = 'badge status-approved';
-        statusBadge.innerHTML = '<span class="badge-dot"></span> Approved';
-      }
-      const actionsCell = row.querySelector('.action-btns');
-      if (actionsCell) {
-        actionsCell.innerHTML = `
-          <button class="icon-action-btn view-btn" title="View Pass Details" onclick="viewPassDetails('${currentSelectedPassId}')">
-            <i class="fa-regular fa-eye"></i>
-          </button>
-        `;
-      }
+  fetch('pending_requests.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: `action=approve&pass_id=${currentSelectedPassId}&valid_from=${validFrom}&valid_to=${validTo}`
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      const row = document.getElementById(`request-row-${currentSelectedPassId}`);
+      row.setAttribute('data-status', 'approved');   // 👈 important for filters
+      row.querySelector('.badge').className = 'badge status-approved';
+      row.querySelector('.badge').innerHTML = '<span class="badge-dot"></span> Approved';
+      showToast('Pass approved successfully!', 'success');
+    } else {
+      showToast('Error: ' + data.error, 'danger');
     }
-  }
+  });
 
   closeAllModals();
-  showToast(`Pass request approved successfully! Validity set: ${validFrom} to ${validTo}`, 'success');
 }
 
-// Pass Actions: Reject Modal Launcher
+// Reject Modal Launcher
 function triggerRejectPass(passId, visitorName, passCode) {
   currentSelectedPassId = passId;
-  const nameEl = document.getElementById('rejectVisitorName');
-  const codeEl = document.getElementById('rejectPassCode');
-
-  if (nameEl) nameEl.textContent = visitorName;
-  if (codeEl) codeEl.textContent = passCode;
-
-  const reasonInput = document.getElementById('rejectReasonInput');
-  if (reasonInput) reasonInput.value = '';
-
+  document.getElementById('rejectVisitorName').textContent = visitorName;
+  document.getElementById('rejectPassCode').textContent = passCode;
+  document.getElementById('rejectReasonInput').value = '';
   openModal('rejectPassModal');
 }
 
+// Reject Confirm
 function confirmRejectPass() {
-  const reasonInput = document.getElementById('rejectReasonInput');
-  const reason = reasonInput ? reasonInput.value.trim() : '';
+  const reason = document.getElementById('rejectReasonInput').value.trim();
 
   if (!reason) {
-    showToast('Please enter a rejection reason for the visitor.', 'danger');
+    showToast('Please enter a rejection reason.', 'danger');
     return;
   }
 
-  if (currentSelectedPassId) {
-    const row = document.getElementById(`request-row-${currentSelectedPassId}`);
-    if (row) {
-      const statusBadge = row.querySelector('.badge');
-      if (statusBadge) {
-        statusBadge.className = 'badge status-rejected';
-        statusBadge.innerHTML = '<span class="badge-dot"></span> Rejected';
-      }
-      const actionsCell = row.querySelector('.action-btns');
-      if (actionsCell) {
-        actionsCell.innerHTML = `
-          <button class="icon-action-btn view-btn" title="View Rejection Reason" onclick="viewPassDetails('${currentSelectedPassId}')">
-            <i class="fa-regular fa-eye"></i>
-          </button>
-        `;
-      }
+  fetch('pending_requests.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: `action=reject&pass_id=${currentSelectedPassId}&reason=${encodeURIComponent(reason)}`
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      const row = document.getElementById(`request-row-${currentSelectedPassId}`);
+      row.setAttribute('data-status', 'rejected');   // 👈 important for filters
+      row.querySelector('.badge').className = 'badge status-rejected';
+      row.querySelector('.badge').innerHTML = '<span class="badge-dot"></span> Rejected';
+      showToast('Pass rejected successfully!', 'info');
+    } else {
+      showToast('Error: ' + data.error, 'danger');
     }
-  }
+  });
 
   closeAllModals();
-  showToast(`Pass request rejected. Visitor notified to re-apply if needed.`, 'info');
 }
+
+
+
 
 // View Pass Details Modal
 function viewPassDetails(passId) {

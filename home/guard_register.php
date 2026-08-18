@@ -29,7 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar" role="navigation">
+    <!-- <aside class="sidebar" role="navigation">
       <div class="logo-wrap">
         <img src="images/ship_img_2.png" alt="PortPass logo" class="logo">
       </div>
@@ -45,7 +45,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <div class="sidebar-bottom">
         <a href="login.html" class="btn">Already have account</a>
       </div>
-    </aside>
+    </aside> -->
 
     <main class="main">
       <section class="auth-card card">
