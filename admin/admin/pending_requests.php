@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             exit;
         } elseif ($action === 'reject') {
             $reason = $_POST['reason'];
-            // ✅ Use remarks column for rejection reason
+          
             $stmt = $conn->prepare("UPDATE passes SET status = 'Rejected', remarks = ? WHERE id = ?");
             $stmt->execute([$reason, $passId]);
             echo json_encode(['success' => true]);
@@ -36,6 +36,7 @@ try {
                u.name, u.email
         FROM passes p
         JOIN users u ON p.visitor_id = u.id
+        where p.status='Pending'
         ORDER BY p.applied_at DESC
     ");
     $stmt->execute();

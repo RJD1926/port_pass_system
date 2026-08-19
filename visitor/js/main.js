@@ -86,21 +86,21 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // 3. Date Validations (Apply Pass Page)
-    const applyPassForm = document.getElementById('applyPassForm');
-    if (applyPassForm) {
-        const startDateInput = document.getElementById('start_date');
-        const endDateInput = document.getElementById('end_date');
+    // const applyPassForm = document.getElementById('applyPassForm');
+    // if (applyPassForm) {
+    //     const startDateInput = document.getElementById('start_date');
+    //     const endDateInput = document.getElementById('end_date');
         
-        const today = new Date().toISOString().split('T')[0];
-        startDateInput.setAttribute('min', today);
+    //     const today = new Date().toISOString().split('T')[0];
+    //     startDateInput.setAttribute('min', today);
         
-        startDateInput.addEventListener('change', function() {
-            endDateInput.setAttribute('min', startDateInput.value);
-            if (endDateInput.value && endDateInput.value < startDateInput.value) {
-                endDateInput.value = startDateInput.value;
-            }
-        });
-    }
+    //     startDateInput.addEventListener('change', function() {
+    //         endDateInput.setAttribute('min', startDateInput.value);
+    //         if (endDateInput.value && endDateInput.value < startDateInput.value) {
+    //             endDateInput.value = startDateInput.value;
+    //         }
+    //     });
+    // }
 
     // 4. Print Functionality (Delegated to print button)
     document.addEventListener('click', function(e) {
@@ -334,14 +334,14 @@ document.addEventListener('DOMContentLoaded', function() {
                                                             <td class="text-secondary fw-semibold py-1">Destination:</td>
                                                             <td class="text-dark fw-bold py-1">${escapeHtml(pass.destination)}</td>
                                                         </tr>
-                                                        <tr>
-                                                            <td class="text-secondary fw-semibold py-1">Start Date:</td>
-                                                            <td class="text-dark py-1">${pass.start_date_formatted}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="text-secondary fw-semibold py-1">End Date:</td>
-                                                            <td class="text-dark py-1">${pass.end_date_formatted}</td>
-                                                        </tr>
+                                                        // <tr>
+                                                        //     <td class="text-secondary fw-semibold py-1">Start Date:</td>
+                                                        //     <td class="text-dark py-1">${pass.start_date_formatted}</td>
+                                                        // </tr>
+                                                        // <tr>
+                                                        //     <td class="text-secondary fw-semibold py-1">End Date:</td>
+                                                        //     <td class="text-dark py-1">${pass.end_date_formatted}</td>
+                                                        // </tr>
                                                         <tr>
                                                             <td class="text-secondary fw-semibold py-1">Vehicle:</td>
                                                             <td class="text-dark fw-bold font-monospace py-1">${pass.vehicle_number ? escapeHtml(pass.vehicle_number) : 'Pedestrian'}</td>

@@ -29,12 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $vehicle_number = trim($_POST['vehicle_number']);
 
     // Server-side validation
-    if (empty($destination) || empty($purpose) || empty($start_date) || empty($end_date)) {
+    if (empty($destination) || empty($purpose)) {
         $error_message = 'Please fill out all required fields.';
-    } elseif ($start_date < date('Y-m-d')) {
-        $error_message = 'Start date cannot be in the past.';
-    } elseif ($end_date < $start_date) {
-        $error_message = 'End date cannot be prior to start date.';
     } else {
         try {
             // Generate unique Pass Number: PP-YYYYMMDD-[4-digit-random]
@@ -55,16 +51,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             // Insert pass request
-            $query = "INSERT INTO passes (visitor_id, pass_number, purpose, destination, start_date, end_date, vehicle_number, status) 
-                      VALUES (?, ?, ?, ?, ?, ?, ?, 'Pending')";
+            $query = "INSERT INTO passes (visitor_id, pass_number, purpose, destination, vehicle_number, status) 
+                      VALUES (?, ?, ?, ?, ?,'Pending')";
             $stmt = $conn->prepare($query);
             $stmt->execute([
                 $visitor_id,
                 $pass_number,
                 $purpose,
                 $destination,
-                $start_date,
-                $end_date,
                 empty($vehicle_number) ? null : $vehicle_number
             ]);
 

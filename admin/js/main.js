@@ -206,14 +206,32 @@ function confirmDeleteVisitor(name) {
 }
 
 // Table Search & Filtering Logic
-function initTableSearchAndFilters() {
+document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('tableSearchInput');
   const tabPills = document.querySelectorAll('.tab-pill[data-filter]');
 
+  function fetchData(query, filter) {
+    fetch(`passes.php?search=${encodeURIComponent(query)}&filter=${filter}`)
+      .then(res => res.text())
+      .then(html => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, "text/html");
+
+        // Replace table rows
+        document.querySelector(".data-table tbody").innerHTML =
+          doc.querySelector(".data-table tbody").innerHTML;
+
+        // Replace pagination
+        document.querySelector(".table-pagination").innerHTML =
+          doc.querySelector(".table-pagination").innerHTML;
+      });
+  }
+
   if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase();
-      filterTableRows(query, getActiveFilter());
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value;
+      const filterValue = document.querySelector('.tab-pill.active[data-filter]')?.getAttribute('data-filter') || 'all';
+      fetchData(query, filterValue);
     });
   }
 
@@ -223,34 +241,12 @@ function initTableSearchAndFilters() {
       pill.classList.add('active');
 
       const filterValue = pill.getAttribute('data-filter');
-      const searchQuery = searchInput ? searchInput.value.toLowerCase() : '';
-      filterTableRows(searchQuery, filterValue);
+      const query = searchInput.value;
+      fetchData(query, filterValue);
     });
   });
-}
+});
 
-function getActiveFilter() {
-  const activePill = document.querySelector('.tab-pill.active[data-filter]');
-  return activePill ? activePill.getAttribute('data-filter') : 'all';
-}
-
-function filterTableRows(searchQuery, filterStatus) {
-  const tableRows = document.querySelectorAll('.data-table tbody tr[data-status]');
-
-  tableRows.forEach(row => {
-    const rowStatus = row.getAttribute('data-status');
-    const textContent = row.textContent.toLowerCase();
-
-    const matchesSearch = !searchQuery || textContent.includes(searchQuery);
-    const matchesFilter = filterStatus === 'all' || rowStatus === filterStatus;
-
-    if (matchesSearch && matchesFilter) {
-      row.style.display = '';
-    } else {
-      row.style.display = 'none';
-    }
-  });
-}
 
 // Toast Alert System
 function showToast(message, type = 'info') {
@@ -283,3 +279,69 @@ function showToast(message, type = 'info') {
     setTimeout(() => toast.remove(), 300);
   }, 3500);
 }
+
+
+
+// main.js ma pagination init function add karva mate
+// Pagination Init Function
+function initPagination(totalPagesFromDB = 1) {
+  let currentPage = 1;
+  let totalPages = totalPagesFromDB; // dynamically set from PHP/DB
+
+  // Set initial values
+  document.getElementById("currentPage").textContent = currentPage;
+  document.getElementById("totalPages").textContent = totalPages;
+
+  const prevBtn = document.getElementById("prevPageBtn");
+  const nextBtn = document.getElementById("nextPageBtn");
+
+  // Previous button click
+  prevBtn.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      document.getElementById("currentPage").textContent = currentPage;
+      loadPageData(currentPage); // 👈 function to fetch data
+    }
+  });
+
+  // Next button click
+  nextBtn.addEventListener("click", () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      document.getElementById("currentPage").textContent = currentPage;
+      loadPageData(currentPage); // 👈 function to fetch data
+    }
+  });
+}
+
+// Example: AJAX/PHP data loader
+function loadPageData(pageNumber) {
+  // TODO: Replace with real AJAX call to backend
+  console.log("Loading data for page:", pageNumber);
+
+  // Example fetch:
+  // fetch(`all_passes.php?page=${pageNumber}`)
+  //   .then(res => res.text())
+  //   .then(html => {
+  //     document.querySelector(".data-table tbody").innerHTML = html;
+  //   });
+}
+
+// Call initPagination after DOM ready
+document.addEventListener('DOMContentLoaded', () => {
+  initDateDisplay();
+  initSidebarToggle();
+  initModalListeners();
+  initTableSearchAndFilters();
+  initPagination(5); // 👈 pass total pages from backend (PHP)
+});
+function loadPageData(pageNumber) {
+  fetch(`all_passes_data.php?page=${pageNumber}`)
+    .then(res => res.text())
+    .then(html => {
+      document.querySelector(".data-table tbody").innerHTML = html;
+    });
+}
+
+
+

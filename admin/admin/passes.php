@@ -1,3 +1,66 @@
+<?php
+require_once '../../visitor/includes/db_connect.php';
+
+$recordsPerPage = 5;
+
+// Get search & filter parameters
+$search = isset($_GET['search']) ? trim($_GET['search']) : '';
+$filter = isset($_GET['filter']) ? $_GET['filter'] : 'all';
+
+// Count total records with search + filter
+$where = "(:search = '' OR p.pass_number LIKE :search OR u.name LIKE :search)";
+if ($filter !== 'all') {
+    $where .= " AND p.status = :filter";
+}
+
+$countStmt = $conn->prepare("
+    SELECT COUNT(*) 
+    FROM passes p
+    JOIN users u ON p.visitor_id = u.id
+    WHERE $where
+");
+$countStmt->bindValue(':search', "%$search%", PDO::PARAM_STR);
+if ($filter !== 'all') {
+    $countStmt->bindValue(':filter', $filter, PDO::PARAM_STR);
+}
+$countStmt->execute();
+$totalRecords = $countStmt->fetchColumn();
+
+$totalPages = $totalRecords > 0 ? ceil($totalRecords / $recordsPerPage) : 1;
+
+// Current page from URL (default 1)
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+if ($page < 1) $page = 1;
+if ($page > $totalPages) $page = $totalPages;
+
+$offset = ($page - 1) * $recordsPerPage;
+
+// Fetch records with search + filter
+$stmt = $conn->prepare("
+    SELECT p.id, p.pass_number, p.purpose, p.destination, p.start_date, p.end_date, 
+           p.vehicle_number, p.status, p.applied_at, p.check_in, p.check_out, p.remarks,
+           u.name, u.email
+    FROM passes p
+    JOIN users u ON p.visitor_id = u.id
+    WHERE $where
+    ORDER BY p.applied_at DESC
+    LIMIT :limit OFFSET :offset
+");
+$stmt->bindValue(':search', "%$search%", PDO::PARAM_STR);
+if ($filter !== 'all') {
+    $stmt->bindValue(':filter', $filter, PDO::PARAM_STR);
+}
+$stmt->bindValue(':limit', $recordsPerPage, PDO::PARAM_INT);
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+$stmt->execute();
+$all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -71,9 +134,11 @@
             <i class="fa-solid fa-bars"></i>
           </button>
           <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="tableSearchInput" placeholder="Search pass code or visitor name...">
-          </div>
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="text" id="tableSearchInput" placeholder="Search pass code or visitor name...">
+</div>
+
+
         </div>
 
         <div class="header-right">
@@ -100,7 +165,6 @@
               <div class="tab-pills">
                 <button class="tab-pill active" data-filter="all">All</button>
                 <button class="tab-pill" data-filter="approved">Approved</button>
-                <button class="tab-pill" data-filter="used">Used / Completed</button>
                 <button class="tab-pill" data-filter="rejected">Rejected</button>
                 <button class="tab-pill" data-filter="expired">Expired</button>
               </div>
@@ -122,124 +186,68 @@
                 </tr>
               </thead>
               <tbody>
-
-                <!-- Row 1: Approved Active Pass -->
-                <tr data-status="approved">
-                  <td><span class="pass-code">PASS-301</span></td>
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">DS</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Delta Shipments</span>
-                        <span class="visitor-email">delta@shipments.com</span>
+              <?php if (!empty($all_passes)): ?>
+                <?php foreach ($all_passes as $pass): ?>
+                  <tr data-status="<?php echo strtolower($pass['status']); ?>">
+                    <td><span class="pass-code"><?php echo htmlspecialchars($pass['pass_number']); ?></span></td>
+                    <td>
+                      <div class="visitor-cell">
+                        <div class="visitor-avatar"><?php echo strtoupper(substr($pass['name'],0,2)); ?></div>
+                        <div class="visitor-details">
+                          <span class="visitor-name"><?php echo htmlspecialchars($pass['name']); ?></span>
+                          <span class="visitor-email"><?php echo htmlspecialchars($pass['email']); ?></span>
+                        </div>
                       </div>
-                    </div>
-                  </td>
-                  <td>Container Gate Entry #4</td>
-                  <td><span class="badge status-approved"><span class="badge-dot"></span> Approved</span></td>
-                  <td>Jul 20 - Jul 27, 2026</td>
-                  <td><span style="color: var(--color-success); font-weight: 500;">Jul 24, 08:30 AM</span></td>
-                  <td><span style="color: var(--color-text-muted);">In Port</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Audit Trail" onclick="viewPassDetails('301')">
-                        <i class="fa-regular fa-eye"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 2: Used Pass -->
-                <tr data-status="used">
-                  <td><span class="pass-code">PASS-298</span></td>
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">OL</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Oceanic Logistics</span>
-                        <span class="visitor-email">info@oceaniclogistics.org</span>
+                    </td>
+                    <td><?php echo htmlspecialchars($pass['purpose'] . " - " . $pass['destination']); ?></td>
+                    <td><span class="badge status-<?php echo strtolower($pass['status']); ?>"><span class="badge-dot"></span> <?php echo htmlspecialchars($pass['status']); ?></span></td>
+                    <td>
+                      <?php 
+                        echo $pass['start_date'] ? date("M d, Y", strtotime($pass['start_date'])) : 'N/A';
+                        echo " - ";
+                        echo $pass['end_date'] ? date("M d, Y", strtotime($pass['end_date'])) : 'N/A';
+                      ?>
+                    </td>
+                    <td><?php echo $pass['check_in'] ?? '—'; ?></td>
+                    <td><?php echo $pass['check_out'] ?? '—'; ?></td>
+                    <td>
+                      <div class="action-btns">
+                        <button class="icon-action-btn view-btn" onclick="viewPassDetails('<?php echo $pass['id']; ?>')">
+                          <i class="fa-regular fa-eye"></i>
+                        </button>
                       </div>
-                    </div>
-                  </td>
-                  <td>Heavy Machinery Offloading</td>
-                  <td><span class="badge status-used"><span class="badge-dot"></span> Used / Completed</span></td>
-                  <td>Jul 18 - Jul 19, 2026</td>
-                  <td>Jul 18, 09:15 AM</td>
-                  <td>Jul 18, 05:40 PM</td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Audit Trail" onclick="viewPassDetails('298')">
-                        <i class="fa-regular fa-eye"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              <?php else: ?>
+                <tr><td colspan="8">No pass records found.</td></tr>
+              <?php endif; ?>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-pagination" style="text-align:center; margin-top:1rem;">
+  <div class="pagination-btns" style="display:inline-flex; align-items:center; gap:10px;">
+    <?php if ($page > 1): ?>
+      <a class="page-btn" href="?page=<?php echo $page-1; ?>&search=<?php echo urlencode($search); ?>&filter=<?php echo urlencode($filter); ?>">
+        <i class="fa-solid fa-chevron-left"></i>
+      </a>
+    <?php endif; ?>
 
-                <!-- Row 3: Rejected Pass with Re-Apply History -->
-                <tr data-status="rejected">
-                  <td><span class="pass-code" style="color: var(--color-danger);">PASS-101</span></td>
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">GF</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Global Freight Corp</span>
-                        <span class="visitor-email">contact@globalfreight.com</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td>Cargo Verification - Dock 3</td>
-                  <td><span class="badge status-rejected"><span class="badge-dot"></span> Rejected</span></td>
-                  <td>-</td>
-                  <td>-</td>
-                  <td>-</td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Rejection Reason" onclick="viewPassDetails('101')">
-                        <i class="fa-regular fa-eye"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+    <span class="page-info">Page <?php echo $page; ?> of <?php echo $totalPages; ?></span>
 
-                <!-- Row 4: Expired Pass -->
-                <tr data-status="expired">
-                  <td><span class="pass-code" style="color: var(--color-neutral);">PASS-188</span></td>
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">BC</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Blue Wave Cargo</span>
-                        <span class="visitor-email">ops@bluewave.com</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td>Fuel Tanker Dispatch</td>
-                  <td><span class="badge status-expired"><span class="badge-dot"></span> Expired</span></td>
-                  <td>Jul 01 - Jul 05, 2026</td>
-                  <td>Jul 02, 10:00 AM</td>
-                  <td>Jul 02, 02:30 PM</td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Audit Trail" onclick="viewPassDetails('188')">
-                        <i class="fa-regular fa-eye"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+    <?php if ($page < $totalPages): ?>
+      <a class="page-btn" href="?page=<?php echo $page+1; ?>&search=<?php echo urlencode($search); ?>&filter=<?php echo urlencode($filter); ?>">
+        <i class="fa-solid fa-chevron-right"></i>
+      </a>
+    <?php endif; ?>
+  </div>
+</div>
 
-              </tbody>
-            </table>
-          </div>
 
-          <div class="table-pagination">
-            <span class="pagination-info">Showing 1 to 4 of 3,355 pass records</span>
-            <div class="pagination-btns">
-              <button class="page-btn active">1</button>
-              <button class="page-btn">2</button>
-              <button class="page-btn">3</button>
-              <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-          </div>
+
+
+
+
         </section>
 
       </main>
@@ -287,6 +295,9 @@
       </div>
     </div>
   </div>
+<script>
+  initPagination(<?php echo $totalPages; ?>);
+</script>
 
   <script src="../js/main.js"></script>
 </body>
