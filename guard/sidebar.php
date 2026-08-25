@@ -12,7 +12,10 @@
     <li><i class="fas fa-chart-bar"></i> Reports</li>
     <li><i class="fas fa-question-circle"></i> Help</li>
   </ul>
-  <button class="signout"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+  <a href="logout.php" class="signout">
+  <i class="fas fa-sign-out-alt"></i> Logout
+</a>
+
 </aside>
 
 <script src="sidebar.js"></script>

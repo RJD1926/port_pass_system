@@ -80,9 +80,9 @@ try {
         <a href="pending_requests.php" class="nav-item active">
           <i class="fa-solid fa-clock-rotate-left"></i>
           <span>Pending Requests</span>
-          <span class="badge-count amber">4</span>
+           
         </a>
-        <a href="passes.html" class="nav-item">
+        <a href="passes.php" class="nav-item">
           <i class="fa-solid fa-id-card"></i>
           <span>All Passes</span>
         </a>

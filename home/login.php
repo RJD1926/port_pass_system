@@ -189,6 +189,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       .login-container { grid-template-columns: 1fr; }
       .login-hero { display: none; }
     }
+    .password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .form-control {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.toggle-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #64748B;
+    font-size: 18px;
+    z-index: 10;
+}
+
+.toggle-icon:hover {
+    color: #0284C7;
+}
+
+
+
   </style>
 </head>
 <body>
@@ -233,9 +260,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="text" class="form-control" name="email" required placeholder="Username">
           </div>
           <div class="form-group">
+                <label>Password</label>
+                <div class="password-wrapper">
+                <input type="password" class="form-control" name="password" id="userPassword" required placeholder="••••••••">
+                <span class="toggle-icon" id="togglePassword" title="Show Password"><i class="fas fa-eye"></i></span>
+                </div>
+          </div>
+          <!-- <div class="form-group">
             <label>Password</label>
             <input type="password" class="form-control" name="password" required placeholder="••••••••">
-          </div>
+            <span class="toggle-icon" id="togglePassword"><i class="fas fa-eye"></i></span>
+          </div> -->
           <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 0.95rem; border-radius: 12px; margin-top: 0.5rem;">
             Login
           </button>
@@ -247,6 +282,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
     </div>
   </div>
+ <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("userPassword");
+
+    togglePassword.addEventListener("click", function () {
+
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+
+        if (isPassword) {
+            this.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            this.setAttribute("title", "Hide Password");
+        } else {
+            this.innerHTML = '<i class="fas fa-eye"></i>';
+            this.setAttribute("title", "Show Password");
+        }
+    });
+
+});
+</script>
+
+
+
 </body>
 </html>
         <!-- Role Selector Pills -->

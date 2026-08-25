@@ -411,3 +411,27 @@ footer a:hover {
     position: absolute;
     z-index: 1;
 }
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .form-control {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.toggle-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #64748B;
+    font-size: 18px;
+    z-index: 10;
+}
+
+.toggle-icon:hover {
+    color: #0284C7;
+}

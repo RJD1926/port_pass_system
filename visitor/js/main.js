@@ -435,3 +435,39 @@ document.addEventListener('DOMContentLoaded', function() {
             .replace(/'/g, "&#039;");
     }
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".toggle-password").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const targetId = this.getAttribute("data-target");
+            const passwordInput = document.getElementById(targetId);
+            const icon = this.querySelector("i");
+
+            if (passwordInput.type === "password") {
+
+                // Show password
+                passwordInput.type = "text";
+
+                icon.classList.remove("bi-eye");
+                icon.classList.add("bi-eye-slash");
+
+                this.setAttribute("title", "Hide Password");
+
+            } else {
+
+                // Hide password
+                passwordInput.type = "password";
+
+                icon.classList.remove("bi-eye-slash");
+                icon.classList.add("bi-eye");
+
+                this.setAttribute("title", "Show Password");
+            }
+        });
+
+    });
+
+});

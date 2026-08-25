@@ -226,28 +226,97 @@ require_once '../includes/header.php';
 
                         <form action="profile.php" method="POST">
                             <div class="mb-3">
-                                <label for="current_password" class="form-label text-navy fw-semibold">Current Password <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="bi bi-lock text-secondary"></i></span>
-                                    <input type="password" class="form-control" id="current_password" name="current_password" required placeholder="Enter current password">
-                                </div>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label for="new_password" class="form-label text-navy fw-semibold">New Password <span class="text-danger">*</span> (min 6 chars)</label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="bi bi-lock-fill text-secondary"></i></span>
-                                    <input type="password" class="form-control" id="new_password" name="new_password" minlength="6" required placeholder="Enter new password">
-                                </div>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label for="confirm_password_new" class="form-label text-navy fw-semibold">Confirm New Password <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="bi bi-lock-fill text-secondary"></i></span>
-                                    <input type="password" class="form-control" id="confirm_password_new" name="confirm_password" required placeholder="Confirm new password">
-                                </div>
-                            </div>
+    <label for="current_password" class="form-label text-navy fw-semibold">
+        Current Password <span class="text-danger">*</span>
+    </label>
+
+    <div class="input-group password-group">
+        <span class="input-group-text">
+            <i class="bi bi-lock text-secondary"></i>
+        </span>
+
+        <input 
+            type="password" 
+            class="form-control password-input" 
+            id="current_password" 
+            name="current_password" 
+            required 
+            placeholder="Enter current password"
+        >
+
+        <button 
+            type="button" 
+            class="btn btn-outline-secondary toggle-password"
+            data-target="current_password"
+            title="Show Password"
+        >
+            <i class="bi bi-eye"></i>
+        </button>
+    </div>
+</div>
+
+
+<div class="mb-3">
+    <label for="new_password" class="form-label text-navy fw-semibold">
+        New Password <span class="text-danger">*</span> (min 6 chars)
+    </label>
+
+    <div class="input-group password-group">
+        <span class="input-group-text">
+            <i class="bi bi-lock-fill text-secondary"></i>
+        </span>
+
+        <input 
+            type="password" 
+            class="form-control password-input" 
+            id="new_password" 
+            name="new_password" 
+            minlength="6" 
+            required 
+            placeholder="Enter new password"
+        >
+
+        <button 
+            type="button" 
+            class="btn btn-outline-secondary toggle-password"
+            data-target="new_password"
+            title="Show Password"
+        >
+            <i class="bi bi-eye"></i>
+        </button>
+    </div>
+</div>
+
+
+<div class="mb-3">
+    <label for="confirm_password_new" class="form-label text-navy fw-semibold">
+        Confirm New Password <span class="text-danger">*</span>
+    </label>
+
+    <div class="input-group password-group">
+        <span class="input-group-text">
+            <i class="bi bi-lock-fill text-secondary"></i>
+        </span>
+
+        <input 
+            type="password" 
+            class="form-control password-input" 
+            id="confirm_password_new" 
+            name="confirm_password" 
+            required 
+            placeholder="Confirm new password"
+        >
+
+        <button 
+            type="button" 
+            class="btn btn-outline-secondary toggle-password"
+            data-target="confirm_password_new"
+            title="Show Password"
+        >
+            <i class="bi bi-eye"></i>
+        </button>
+    </div>
+</div>
 
                             <div class="d-grid mt-4">
                                 <button type="submit" name="change_password" class="btn btn-accent text-white"><i class="bi bi-key me-2"></i>Change Password</button>

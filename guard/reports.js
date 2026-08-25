@@ -5,11 +5,10 @@ const ROWS_PER_PAGE = 10;
 // Sidebar mapping and behavior (self-contained like Help page)
 (function () {
   const pageMap = {
-    "dashboard": "dashboard1.html",
-    "pass requests": "pass_requests.html",
+    "dashboard": "dashboard1.php",
     "guards": "guards.html",
-    "reports": "reports.html",
-    "help": "help.html"
+    "reports": "reports.php",
+    "help": "help.php"
   };
 
   // Click handler for sidebar items
@@ -34,7 +33,7 @@ const ROWS_PER_PAGE = 10;
 
   // On load: set active based on current file, default to dashboard
   document.addEventListener('DOMContentLoaded', () => {
-    const currentFile = window.location.pathname.split('/').pop() || 'dashboard1.html';
+    const currentFile = window.location.pathname.split('/').pop() || 'dashboard1.php';
     let matched = false;
     document.querySelectorAll('.sidebar ul li').forEach(li => {
       const key = li.textContent.trim().toLowerCase();

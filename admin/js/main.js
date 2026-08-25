@@ -110,8 +110,9 @@ function confirmApprovePass() {
   .then(res => res.json())
   .then(data => {
     if (data.success) {
+      // ✅ Update row instantly
       const row = document.getElementById(`request-row-${currentSelectedPassId}`);
-      row.setAttribute('data-status', 'approved');   // 👈 important for filters
+      row.setAttribute('data-status', 'approved');
       row.querySelector('.badge').className = 'badge status-approved';
       row.querySelector('.badge').innerHTML = '<span class="badge-dot"></span> Approved';
       showToast('Pass approved successfully!', 'success');
@@ -122,6 +123,7 @@ function confirmApprovePass() {
 
   closeAllModals();
 }
+
 
 // Reject Modal Launcher
 function triggerRejectPass(passId, visitorName, passCode) {
@@ -149,8 +151,9 @@ function confirmRejectPass() {
   .then(res => res.json())
   .then(data => {
     if (data.success) {
+      // ✅ Update row instantly
       const row = document.getElementById(`request-row-${currentSelectedPassId}`);
-      row.setAttribute('data-status', 'rejected');   // 👈 important for filters
+      row.setAttribute('data-status', 'rejected');
       row.querySelector('.badge').className = 'badge status-rejected';
       row.querySelector('.badge').innerHTML = '<span class="badge-dot"></span> Rejected';
       showToast('Pass rejected successfully!', 'info');

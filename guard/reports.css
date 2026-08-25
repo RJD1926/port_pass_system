@@ -1,5 +1,6 @@
 /* reports.css - PORTPASS report styling (includes logo pointer fix) */
-body { font-family: 'Poppins', sans-serif; margin:0; background:#FAFAF8; color:#1F2837; }
+body { font-family: 'Poppins', sans-serif; margin:0;   background: #e6f3fc;
+ color:#1F2837; }
 .container { display:flex; min-height:100vh; }
 
 /* Sidebar */

@@ -48,11 +48,11 @@ function isActive($pageName) {
         
         <div class="collapse navbar-collapse" id="navbarContent">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                     <a class="nav-link <?php echo isActive('about.php'); ?>" href="<?php echo $path_prefix; ?>about.php">
                         <i class="bi bi-info-circle me-1"></i> About Us
                     </a>
-                </li>
+                </li> -->
                 
                 <?php if (isset($_SESSION['user_id'])): ?>
                     <!-- Logged In Visitor Links -->

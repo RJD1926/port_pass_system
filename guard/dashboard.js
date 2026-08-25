@@ -60,7 +60,7 @@ async function loadPasses() {
       tr.addEventListener('click', (e) => {
         // ignore clicks on action icons
         if (e.target.closest('.action')) return;
-        window.location.href = `visitor_detail.html?name=${encodeURIComponent(pass.name)}`;
+        window.location.href = `visitor_detail.php?name=${encodeURIComponent(pass.name)}`;
       });
 
       allRows.push(tr);

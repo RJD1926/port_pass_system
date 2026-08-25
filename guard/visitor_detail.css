@@ -1,8 +1,34 @@
-body {
+/* body {
   font-family: 'Poppins', sans-serif;
   margin: 0;
-  background: #FAFAF8;
+  background: #2a16e0;
+  color: #303030;
+} */
+/* body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: url('../images/visitors_img.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+} */
+/* body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0; */
+  /* Gradient background like water waves */
+  /* background: linear-gradient(135deg, #1accec 0%, #3256f5 100%); */
+  /* optional animated wave effect */
+  /* background-attachment: fixed;
+  color: #333;
+} */
+ body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #e6f3fc;
+  background-attachment: fixed;
+  color: #333;
 }
+
+
 
 .container {
   display: flex;
@@ -42,6 +68,12 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  transition: background 0.3s ease;
+}
+
+.sidebar ul li:hover {
+  background: #2EC486;
+  border-radius: 5px;
 }
 
 .sidebar ul li.active {
@@ -57,62 +89,162 @@ body {
   margin: 20px;
   border-radius: 5px;
   cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.signout:hover {
+  background: #d32f2f;
 }
 
 /* Content */
 .content {
   flex: 1;
-  padding: 20px;
+  padding: 30px;
 }
 
 .detail-container {
-  max-width: 900px;
-  margin: 40px auto;
+  max-width: 2000px;
+  margin: 20px auto;
   background: #fff;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
 }
 
 .detail-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 2px solid #2EC486;
-  padding-bottom: 10px;
-  margin-bottom: 20px;
+  border-bottom: 3px solid #2EC486;
+  padding-bottom: 12px;
+  margin-bottom: 25px;
 }
 
 .detail-header h2 {
   margin: 0;
   color: #1F2837;
+  font-size: 22px;
 }
 
 .detail-section {
-  margin-bottom: 12px;
-  color: #333;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.detail-section strong {
+  color: #1F2837;
 }
 
 .time-section {
   display: flex;
-  gap: 20px;
-  margin-top: 10px;
+  gap: 30px;
+  margin-top: 15px;
+  font-size: 15px;
 }
 
 .btn-group {
   display: flex;
-  gap: 15px;
-  margin-top: 20px;
+  gap: 20px;
+  margin-top: 25px;
 }
 
 .btn {
-  padding: 10px 20px;
+  padding: 12px 24px;
   border: none;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
   color: #fff;
+  font-size: 14px;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn-in { background: #2EC486; }
+.btn-in:hover { background: #27a36f; }
+
 .btn-out { background: #F44336; }
+.btn-out:hover { background: #d32f2f; }
+
+/* Visit History Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+table th {
+  background: #1F2837;
+  color: #fff;
+}
+
+table tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+table tr:hover {
+  background: #f1f1f1;
+}
+/* Detail sections in two-column grid */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two equal columns */
+  gap: 20px 40px; /* row gap, column gap */
+  margin-bottom: 20px;
+}
+
+.detail-grid .detail-section {
+  background: #f9f9f9;
+  padding: 12px 15px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  font-size: 15px;
+}
+
+.detail-grid strong {
+  color: #1F2837;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+
+/* General button style */
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  margin: 2px;
+}
+
+/* Save button */
+.btn-sm.save {
+  background-color: #10b981; /* green */
+  color: #fff;
+  transition: 0.3s;
+}
+.btn-sm.save:hover {
+  background-color: #059669;
+}
+
+/* Delete button */
+.btn-sm.delete {
+  background-color: #ef4444; /* red */
+  color: #fff;
+  transition: 0.3s;
+}
+.btn-sm.delete:hover {
+  background-color: #dc2626;
+}
+
