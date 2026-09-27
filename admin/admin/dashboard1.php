@@ -25,7 +25,7 @@
 
       <nav class="sidebar-menu">
         <div class="menu-label">Main Navigation</div>
-        <a href="dashboard.html" class="nav-item active">
+        <a href="dashboard.php" class="nav-item active">
           <i class="fa-solid fa-chart-pie"></i>
           <span>Dashboard</span>
         </a>
@@ -110,56 +110,58 @@
         <div style="margin-bottom: 0.75rem; font-size: 1.1rem; font-weight: 700; color: #0F172A;">Statistics</div>
         <section class="stats-grid">
           <!-- Card 1: Total Visitors (Cyan Gradient) -->
-          <div class="stat-card card-blue">
-            <div class="stat-header">
-              <span class="stat-title">Total Visitors</span>
-              <div class="stat-icon-wrapper">
-                <i class="fa-solid fa-lightbulb"></i>
-              </div>
-            </div>
-            <div class="stat-body">
-              <span class="stat-value">3,822</span>
-            </div>
-          </div>
+          <!-- Card 1: Total Visitors -->
+<div class="stat-card card-blue">
+  <div class="stat-header">
+    <span class="stat-title">Total Visitors</span>
+    <div class="stat-icon-wrapper">
+      <i class="fa-solid fa-lightbulb"></i>
+    </div>
+  </div>
+  <div class="stat-body">
+    <span class="stat-value"><?= $totalVisitors ?></span>
+  </div>
+</div>
 
-          <!-- Card 2: Pending Requests (Navy/Blue Gradient) -->
-          <div class="stat-card card-navy">
-            <div class="stat-header">
-              <span class="stat-title">Pending Requests</span>
-              <div class="stat-icon-wrapper">
-                <i class="fa-solid fa-file-invoice"></i>
-              </div>
-            </div>
-            <div class="stat-body">
-              <span class="stat-value">4,339</span>
-            </div>
-          </div>
+<!-- Card 2: Pending Requests -->
+<div class="stat-card card-navy">
+  <div class="stat-header">
+    <span class="stat-title">Pending Requests</span>
+    <div class="stat-icon-wrapper">
+      <i class="fa-solid fa-file-invoice"></i>
+    </div>
+  </div>
+  <div class="stat-body">
+    <span class="stat-value"><?= $pendingRequests ?></span>
+  </div>
+</div>
 
-          <!-- Card 3: Approved Passes (Teal Gradient) -->
-          <div class="stat-card card-emerald">
-            <div class="stat-header">
-              <span class="stat-title">Approved Passes</span>
-              <div class="stat-icon-wrapper">
-                <i class="fa-solid fa-user-shield"></i>
-              </div>
-            </div>
-            <div class="stat-body">
-              <span class="stat-value">3,355</span>
-            </div>
-          </div>
+<!-- Card 3: Approved Passes -->
+<div class="stat-card card-emerald">
+  <div class="stat-header">
+    <span class="stat-title">Approved Passes</span>
+    <div class="stat-icon-wrapper">
+      <i class="fa-solid fa-user-shield"></i>
+    </div>
+  </div>
+  <div class="stat-body">
+    <span class="stat-value"><?= $approvedPasses ?></span>
+  </div>
+</div>
 
-          <!-- Card 4: Active Guards (Sky Blue Gradient) -->
-          <div class="stat-card card-dark">
-            <div class="stat-header">
-              <span class="stat-title">Active Guards</span>
-              <div class="stat-icon-wrapper">
-                <i class="fa-solid fa-shield-halved"></i>
-              </div>
-            </div>
-            <div class="stat-body">
-              <span class="stat-value">4,275</span>
-            </div>
-          </div>
+<!-- Card 4: Active Guards -->
+<div class="stat-card card-dark">
+  <div class="stat-header">
+    <span class="stat-title">Active Guards</span>
+    <div class="stat-icon-wrapper">
+      <i class="fa-solid fa-shield-halved"></i>
+    </div>
+  </div>
+  <div class="stat-body">
+    <span class="stat-value"><?= $activeGuards ?></span>
+  </div>
+</div>
+
         </section>
 
         <!-- Recent Pass Requests Data Table Card -->
@@ -192,123 +194,9 @@
               </thead>
               <tbody>
 
-                <!-- Row 1 -->
-                <tr id="request-row-101" data-status="pending">
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">GC</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Gend Pass</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td>Apr 10, 2026</td>
-                  <td>Nov 15, 2026</td>
-                  <td><span class="badge status-approved"><span class="badge-dot"></span> Approved</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Details" onclick="viewPassDetails('101')">
-                        <i class="fa-regular fa-eye"></i>
-                      </button>
-                      <button class="icon-action-btn reject-btn" title="Edit" onclick="triggerRejectPass('101', 'Gend Pass', 'PASS-101')">
-                        <i class="fa-regular fa-pen-to-square"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                
 
-                <!-- Row 2 -->
-                <tr id="request-row-102" data-status="pending">
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">RF</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Rosaled Services</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td>Apr 12, 2026</td>
-                  <td>Nov 15, 2026</td>
-                  <td><span class="badge status-approved"><span class="badge-dot"></span> Approved</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Details" onclick="viewPassDetails('102')">
-                        <i class="fa-regular fa-eye"></i>
-                      </button>
-                      <button class="icon-action-btn reject-btn" title="Edit" onclick="triggerRejectPass('102', 'Rosaled Services', 'PASS-102')">
-                        <i class="fa-regular fa-pen-to-square"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 3 -->
-                <tr id="request-row-103" data-status="approved">
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">VE</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Visitor Express</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td>Apr 15, 2026</td>
-                  <td>Nov 15, 2026</td>
-                  <td><span class="badge status-approved"><span class="badge-dot"></span> Approved</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Details" onclick="viewPassDetails('103')">
-                        <i class="fa-regular fa-eye"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 4 -->
-                <tr id="request-row-104" data-status="approved">
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">GC</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Guard Checking</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td>Apr 15, 2026</td>
-                  <td>Nov 15, 2026</td>
-                  <td><span class="badge status-approved"><span class="badge-dot"></span> Approved</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Details" onclick="viewPassDetails('104')">
-                        <i class="fa-regular fa-eye"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 5 -->
-                <tr id="request-row-105" data-status="approved">
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">CF</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Carge Forms</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td>Apr 15, 2026</td>
-                  <td>Nov 15, 2026</td>
-                  <td><span class="badge status-approved"><span class="badge-dot"></span> Approved</span></td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Details" onclick="viewPassDetails('105')">
-                        <i class="fa-regular fa-eye"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 6 -->
+                <!-- Row 1-->
                 <tr id="request-row-106" data-status="approved">
                   <td>
                     <div class="visitor-cell">

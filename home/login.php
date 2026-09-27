@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_id'] = 0; // admin has no DB id
             $_SESSION['user_name'] = 'Administrator';
             $_SESSION['user_role'] = 'admin';
-            header("Location: ../admin/admin/dashboard.html");
+            header("Location: ../admin/admin/dashboard.php");
             exit;
         }
 

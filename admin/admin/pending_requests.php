@@ -73,7 +73,7 @@ try {
 
       <nav class="sidebar-menu">
         <div class="menu-label">Main Navigation</div>
-        <a href="dashboard.html" class="nav-item">
+        <a href="dashboard.php" class="nav-item">
           <i class="fa-solid fa-chart-pie"></i>
           <span>Dashboard</span>
         </a>
@@ -96,7 +96,7 @@ try {
           <i class="fa-solid fa-user-shield"></i>
           <span>Admin Profile</span>
         </a>
-        <a href="../login.html" class="nav-item">
+        <a href="../../home/login.php" class="nav-item">
           <i class="fa-solid fa-right-from-bracket"></i>
           <span>Logout</span>
         </a>
