@@ -1,6 +1,6 @@
 // Configuration
 const API_GET_PASSES = 'getPasses.php'; // PHP endpoint
-const ROWS_PER_PAGE = 8;
+const ROWS_PER_PAGE = 10;
 
 // Elements
 const tbody = document.querySelector('tbody');
@@ -92,33 +92,7 @@ function applyFilterAndPagination() {
   renderPage(1);
 }
 
-// Render a specific page
-function renderPage(page) {
-  currentPage = page;
-  const start = (page - 1) * ROWS_PER_PAGE;
-  const end = start + ROWS_PER_PAGE;
-  tbody.innerHTML = '';
 
-  const pageIndexes = filteredIndexes.slice(start, end);
-  pageIndexes.forEach(i => tbody.appendChild(allRows[i]));
-
-  showingCount.textContent = filteredIndexes.length;
-
-  // build page buttons
-  const totalPages = Math.max(1, Math.ceil(filteredIndexes.length / ROWS_PER_PAGE));
-  pagesContainer.innerHTML = '';
-  for (let p = 1; p <= totalPages; p++) {
-    const btn = document.createElement('button');
-    btn.className = 'page' + (p === page ? ' active' : '');
-    btn.textContent = p;
-    btn.addEventListener('click', () => renderPage(p));
-    pagesContainer.appendChild(btn);
-  }
-
-  // prev/next enable
-  prevBtn.disabled = page <= 1;
-  nextBtn.disabled = page >= totalPages;
-}
 
 // Prev/Next handlers
 prevBtn.addEventListener('click', () => {
@@ -184,3 +158,64 @@ document.addEventListener('DOMContentLoaded', () => {
   setActiveSidebar();
   loadPasses();
 });
+
+
+function renderPage(page) {
+  currentPage = page;
+  const start = (page - 1) * ROWS_PER_PAGE;
+  const end = start + ROWS_PER_PAGE;
+  tbody.innerHTML = '';
+
+  const pageIndexes = filteredIndexes.slice(start, end);
+  pageIndexes.forEach(i => tbody.appendChild(allRows[i]));
+
+  // Show count
+  showingCount.textContent = `${pageIndexes.length} of ${filteredIndexes.length}`;
+
+  // ✅ Only call renderPagination here
+  const totalPages = Math.max(1, Math.ceil(filteredIndexes.length / ROWS_PER_PAGE));
+  renderPagination(totalPages, page);
+}
+
+function renderPagination(totalPages, currentPage) {
+  pagesContainer.innerHTML = '';
+
+  // Info text
+  const info = document.createElement('span');
+  info.className = 'pagination-info';
+  info.textContent = `Page ${currentPage} of ${totalPages}`;
+  pagesContainer.appendChild(info);
+
+  // Prev button
+  const prev = document.createElement('button');
+  prev.className = 'page-arrow';
+  prev.textContent = '←';
+  prev.disabled = currentPage === 1;
+  prev.addEventListener('click', () => renderPage(currentPage - 1));
+  pagesContainer.appendChild(prev);
+
+  // Sliding window of max 3 pages
+  let start = Math.max(1, currentPage - 1);
+  let end = Math.min(totalPages, start + 2);
+
+  if (end - start < 2) {
+    start = Math.max(1, end - 2);
+  }
+
+  for (let p = start; p <= end; p++) {
+    const btn = document.createElement('button');
+    btn.className = 'page-btn' + (p === currentPage ? ' active' : '');
+    btn.textContent = p;
+    btn.addEventListener('click', () => renderPage(p));
+    pagesContainer.appendChild(btn);
+  }
+
+  // Next button
+  const next = document.createElement('button');
+  next.className = 'page-arrow';
+  next.textContent = '→';
+  next.disabled = currentPage === totalPages;
+  next.addEventListener('click', () => renderPage(currentPage + 1));
+  pagesContainer.appendChild(next);
+}
+

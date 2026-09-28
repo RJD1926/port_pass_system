@@ -1,18 +1,41 @@
 <?php
 require_once '../../visitor/includes/db_connect.php';
 
-$recordsPerPage = 5;
+// If detail_id is requested, return JSON for modal
+if (isset($_GET['detail_id'])) {
+    $id = (int)$_GET['detail_id'];
+    $stmt = $conn->prepare("
+        SELECT p.pass_number, p.status, p.start_date, p.end_date, 
+               p.check_in, p.check_out, u.name
+        FROM passes p
+        JOIN users u ON p.visitor_id = u.id
+        WHERE p.id = :id
+    ");
+    $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+    $stmt->execute();
+    $pass = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// Get search & filter parameters
+    header('Content-Type: application/json'); // important!
+    if ($pass) {
+        echo json_encode(['success' => true, 'pass' => $pass]);
+    } else {
+        echo json_encode(['success' => false, 'error' => 'Pass not found']);
+    }
+    exit; // stop normal HTML rendering
+}
+
+// ---------------- Pagination setup ----------------
+$recordsPerPage = 9;
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $filter = isset($_GET['filter']) ? $_GET['filter'] : 'all';
 
-// Count total records with search + filter
+// Build WHERE clause
 $where = "(:search = '' OR p.pass_number LIKE :search OR u.name LIKE :search)";
 if ($filter !== 'all') {
     $where .= " AND p.status = :filter";
 }
 
+// Count total records
 $countStmt = $conn->prepare("
     SELECT COUNT(*) 
     FROM passes p
@@ -28,14 +51,14 @@ $totalRecords = $countStmt->fetchColumn();
 
 $totalPages = $totalRecords > 0 ? ceil($totalRecords / $recordsPerPage) : 1;
 
-// Current page from URL (default 1)
+// Current page
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 if ($page < 1) $page = 1;
 if ($page > $totalPages) $page = $totalPages;
 
 $offset = ($page - 1) * $recordsPerPage;
 
-// Fetch records with search + filter
+// Fetch records
 $stmt = $conn->prepare("
     SELECT p.id, p.pass_number, p.purpose, p.destination, p.start_date, p.end_date, 
            p.vehicle_number, p.status, p.applied_at, p.check_in, p.check_out, p.remarks,
@@ -55,7 +78,6 @@ $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
-
 
 
 
@@ -165,8 +187,9 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
               <div class="tab-pills">
                 <button class="tab-pill active" data-filter="all">All</button>
                 <button class="tab-pill" data-filter="approved">Approved</button>
+                <button class="tab-pill" data-filter="pending">Pending</button>
                 <button class="tab-pill" data-filter="rejected">Rejected</button>
-                <button class="tab-pill" data-filter="expired">Expired</button>
+                <!-- <button class="tab-pill" data-filter="expired">Expired</button> -->
               </div>
             </div>
           </div>
@@ -212,9 +235,11 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td><?php echo $pass['check_out'] ?? '—'; ?></td>
                     <td>
                       <div class="action-btns">
-                        <button class="icon-action-btn view-btn" onclick="viewPassDetails('<?php echo $pass['id']; ?>')">
+                        <button class="icon-action-btn view-btn" onclick="viewPassDetails(<?= $pass['id'] ?>)">
                           <i class="fa-regular fa-eye"></i>
                         </button>
+
+
                       </div>
                     </td>
                   </tr>
@@ -242,13 +267,7 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <?php endif; ?>
   </div>
 </div>
-
-
-
-
-
-
-        </section>
+</section>
 
       </main>
     </div>
@@ -256,45 +275,25 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
   </div>
 
   <!-- View Pass Details Modal -->
-  <div class="modal-backdrop" id="viewPassDetailModal">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-id-card"></i> Pass Audit & Check-In Log</h3>
-        <button class="close-modal-btn">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="pass-detail-summary">
-          <div class="detail-item">
-            <span class="label">Pass Code</span>
-            <span class="value">PASS-301</span>
-          </div>
-          <div class="detail-item">
-            <span class="label">Status</span>
-            <span class="value" style="color: var(--color-success);">Approved / Active</span>
-          </div>
-          <div class="detail-item">
-            <span class="label">Visitor</span>
-            <span class="value">Delta Shipments</span>
-          </div>
-          <div class="detail-item">
-            <span class="label">Valid Dates</span>
-            <span class="value">Jul 20, 2026 to Jul 27, 2026</span>
-          </div>
-          <div class="detail-item">
-            <span class="label">Guard Check-In</span>
-            <span class="value">Jul 24, 2026 - 08:30 AM (Gate B Guard #14)</span>
-          </div>
-          <div class="detail-item">
-            <span class="label">Guard Check-Out</span>
-            <span class="value">Pending Exit</span>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary btn-modal-close">Close</button>
-      </div>
+<div class="modal-backdrop" id="viewPassDetailModal" style="display:none;">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-id-card"></i> Pass Audit & Check-In Log</h3>
+      <button class="close-modal-btn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-item"><span class="label">Pass Code</span><span class="value" id="modal-pass-code"></span></div>
+      <div class="detail-item"><span class="label">Status</span><span class="value" id="modal-status"></span></div>
+      <div class="detail-item"><span class="label">Visitor</span><span class="value" id="modal-visitor"></span></div>
+      <div class="detail-item"><span class="label">Valid Dates</span><span class="value" id="modal-valid-dates"></span></div>
+      <div class="detail-item"><span class="label">Guard Check-In</span><span class="value" id="modal-check-in"></span></div>
+      <div class="detail-item"><span class="label">Guard Check-Out</span><span class="value" id="modal-check-out"></span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-modal-close">Close</button>
     </div>
   </div>
+</div>
 <script>
   initPagination(<?php echo $totalPages; ?>);
 </script>

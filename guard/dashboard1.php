@@ -7,7 +7,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'guard') {
     exit;
 }
 
-$recordsPerPage = 5;
+$recordsPerPage = 10; // Number of records to display per page
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $filter = isset($_GET['filter']) ? $_GET['filter'] : 'all';
 
@@ -57,6 +57,15 @@ $stmt->bindValue(':limit', $recordsPerPage, PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Sliding window of max 3 pages
+$start = max(1, $page - 1);
+$end   = min($totalPages, $start + 2);
+
+// Adjust if near the end
+if ($end - $start < 2) {
+    $start = max(1, $end - 2);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -65,6 +74,7 @@ $passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <title>Check Pass Status - PPMS</title>
   <link rel="stylesheet" href="dashboard1.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 </head>
 <body>
   <div class="container">
@@ -84,8 +94,8 @@ $passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
               <option value="Approved" <?= $filter==='Approved'?'selected':'' ?>>Approved</option>
               <option value="Pending" <?= $filter==='Pending'?'selected':'' ?>>Pending</option>
               <option value="Rejected" <?= $filter==='Rejected'?'selected':'' ?>>Rejected</option>
-              <option value="Used" <?= $filter==='Used'?'selected':'' ?>>Used</option>
-              <option value="Expired" <?= $filter==='Expired'?'selected':'' ?>>Expired</option>
+              <!-- <option value="Used" <?= $filter==='Used'?'selected':'' ?>>Used</option>
+              <option value="Expired" <?= $filter==='Expired'?'selected':'' ?>>Expired</option> -->
             </select>
             <button type="submit">Apply</button>
           </form>
@@ -101,14 +111,14 @@ $passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
               <th>Pass No</th>
               <th>Visitor Name</th>
               <!-- <th>Email</th> -->
-              <th>Purpose</th>
+              <!-- <th>Purpose</th> -->
               <th>Destination</th>
               <th>Duration</th>
               <th>Vehicle No</th>
               <th>Status</th>
               <!-- <th>Remarks</th> -->
               <th>Visit Count</th>
-              <th>Applied At</th>
+              <!-- <th>Applied At</th> -->
               <th>Action</th>
             </tr>
           </thead>
@@ -117,17 +127,25 @@ $passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
               <?php foreach($passes as $row): ?>
                 <tr>
                   <td><?= $row['id']; ?></td>
-                  <td><?= htmlspecialchars($row['pass_number']); ?></td>
+                  <td class="ps-4 font-monospace fw-semibold"><?= htmlspecialchars($row['pass_number']); ?></td>
                   <td><?= htmlspecialchars($row['name']); ?></td>
                   <!-- <td><?= htmlspecialchars($row['email']); ?></td> -->
-                  <td><?= htmlspecialchars($row['purpose']); ?></td>
+                  <!-- <td><?= htmlspecialchars($row['purpose']); ?></td> -->
                   <td><?= htmlspecialchars($row['destination']); ?></td>
                   <td><?= htmlspecialchars($row['start_date']." to ".$row['end_date']); ?></td>
                   <td><?= htmlspecialchars($row['vehicle_number']); ?></td>
-                  <td><?= htmlspecialchars($row['status']); ?></td>
+                   <td class="pe-4">
+                      <?php if ($row['status'] === 'Approved'): ?>
+                          <span class="badge badge-approved"><i class="bi bi-check-circle-fill me-1"></i>Approved</span>
+                      <?php elseif ($row['status'] === 'Rejected'): ?>
+                          <span class="badge badge-rejected"><i class="bi bi-x-circle-fill me-1"></i>Rejected</span>
+                      <?php else: ?>
+                          <span class="badge badge-pending"><i class="bi bi-clock-history me-1"></i>Pending</span>
+                      <?php endif; ?>
+                  </td>
                   <!-- <td><?= $row['remarks'] ? htmlspecialchars($row['remarks']) : '-'; ?></td> -->
                   <td><?= $row['visit_count']; ?></td>
-                  <td><?= htmlspecialchars($row['applied_at']); ?></td>
+                  <!-- <td><?= htmlspecialchars($row['applied_at']); ?></td> -->
                   <td>
                     <a href="visitor_detail.php?id=<?= $row['id']; ?>" class="btn">Edit</a>
                   </td>
@@ -141,13 +159,28 @@ $passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         <!-- Pagination -->
         <div class="pagination">
-          <?php if($totalPages > 1): ?>
-            <?php for($i=1; $i<=$totalPages; $i++): ?>
-              <a href="?page=<?= $i ?>&search=<?= urlencode($search) ?>&filter=<?= urlencode($filter) ?>"
-                 class="<?= $i==$page?'active':'' ?>"><?= $i ?></a>
-            <?php endfor; ?>
-          <?php endif; ?>
-        </div>
+  <span class="pagination-info">Page <?= $page ?> of <?= $totalPages ?></span>
+  <div class="pagination-controls">
+    <!-- Prev -->
+    <button class="page-arrow prev"
+            onclick="window.location.href='?page=<?= $page-1 ?>&search=<?= urlencode($search) ?>&filter=<?= urlencode($filter) ?>'"
+            <?= $page<=1?'disabled':'' ?>>&#8592;</button>
+
+    <!-- Page buttons -->
+    <?php for($i=$start; $i<=$end; $i++): ?>
+      <button class="page-btn <?= $i==$page?'active':'' ?>"
+              onclick="window.location.href='?page=<?= $i ?>&search=<?= urlencode($search) ?>&filter=<?= urlencode($filter) ?>'">
+        <?= $i ?>
+      </button>
+    <?php endfor; ?>
+
+    <!-- Next -->
+    <button class="page-arrow next"
+            onclick="window.location.href='?page=<?= $page+1 ?>&search=<?= urlencode($search) ?>&filter=<?= urlencode($filter) ?>'"
+            <?= $page>=$totalPages?'disabled':'' ?>>&#8594;</button>
+  </div>
+</div>
+
       </section>
     </main>
   </div>

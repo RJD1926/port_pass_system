@@ -1,6 +1,25 @@
-
 <?php
 require_once '../../visitor/includes/db_connect.php';
+
+$recordsPerPage = 9; // number of rows per page
+
+// Count total pending records
+$countStmt = $conn->prepare("
+    SELECT COUNT(*) 
+    FROM passes p
+    JOIN users u ON p.visitor_id = u.id
+    WHERE p.status = 'Pending'
+");
+$countStmt->execute();
+$totalRecords = $countStmt->fetchColumn();
+$totalPages = $totalRecords > 0 ? ceil($totalRecords / $recordsPerPage) : 1;
+
+// Current page
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+if ($page < 1) $page = 1;
+if ($page > $totalPages) $page = $totalPages;
+
+$offset = ($page - 1) * $recordsPerPage;
 
 // Handle Approve/Reject actions via AJAX
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
@@ -17,7 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             exit;
         } elseif ($action === 'reject') {
             $reason = $_POST['reason'];
-          
             $stmt = $conn->prepare("UPDATE passes SET status = 'Rejected', remarks = ? WHERE id = ?");
             $stmt->execute([$reason, $passId]);
             echo json_encode(['success' => true]);
@@ -29,16 +47,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 }
 
-// Fetch all pending pass requests for table display
+// Fetch pending pass requests with LIMIT/OFFSET
 try {
     $stmt = $conn->prepare("
-        SELECT p.id, p.pass_number, p.purpose, p.destination, p.start_date, p.end_date, p.vehicle_number, p.status, p.applied_at,
+        SELECT p.id, p.pass_number, p.purpose, p.destination, p.start_date, p.end_date, 
+               p.vehicle_number, p.status, p.applied_at,
                u.name, u.email
         FROM passes p
         JOIN users u ON p.visitor_id = u.id
-        where p.status='Pending'
+        WHERE p.status = 'Pending'
         ORDER BY p.applied_at DESC
+        LIMIT :limit OFFSET :offset
     ");
+    $stmt->bindValue(':limit', $recordsPerPage, PDO::PARAM_INT);
+    $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
     $stmt->execute();
     $pending_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
@@ -208,6 +230,24 @@ try {
               
             </table>
           </div>
+          <div class="table-pagination" style="text-align:center; margin-top:1rem;">
+          <div class="pagination-btns" style="display:inline-flex; align-items:center; gap:10px;">
+            <?php if ($page > 1): ?>
+              <a class="page-btn" href="?page=<?php echo $page-1; ?>">
+                <i class="fa-solid fa-chevron-left"></i>
+              </a>
+            <?php endif; ?>
+
+            <span class="page-info">Page <?php echo $page; ?> of <?php echo $totalPages; ?></span>
+
+            <?php if ($page < $totalPages): ?>
+              <a class="page-btn" href="?page=<?php echo $page+1; ?>">
+                <i class="fa-solid fa-chevron-right"></i>
+              </a>
+            <?php endif; ?>
+          </div>
+          </div>
+
         </section>
 
       </main>
@@ -290,7 +330,9 @@ try {
       </div>
     </div>
   </div>
-
+<script>
+  initPagination(<?php echo $totalPages; ?>);
+</script>
   <script src="../js/main.js"></script>
 </body>
 </html>

@@ -118,7 +118,7 @@ $recentPasses = $conn->query("
       <!-- Recent Pass Requests -->
       <section class="table-card">
         <div class="table-card-header">
-          <div class="header-title-group"><h3>Recent Pass Requests</h3></div>
+          <div class="header-title-group"><h3>Recent Pass </h3></div>
         </div>
         <div class="table-responsive">
           <table class="data-table">

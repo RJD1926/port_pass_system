@@ -110,18 +110,18 @@ function confirmApprovePass() {
   .then(res => res.json())
   .then(data => {
     if (data.success) {
-      // ✅ Update row instantly
       const row = document.getElementById(`request-row-${currentSelectedPassId}`);
       row.setAttribute('data-status', 'approved');
       row.querySelector('.badge').className = 'badge status-approved';
       row.querySelector('.badge').innerHTML = '<span class="badge-dot"></span> Approved';
+      // remove action buttons
+      row.querySelector('.action-btns').innerHTML = '';
       showToast('Pass approved successfully!', 'success');
+      closeAllModals(); // ✅ move inside success
     } else {
       showToast('Error: ' + data.error, 'danger');
     }
   });
-
-  closeAllModals();
 }
 
 
@@ -137,7 +137,6 @@ function triggerRejectPass(passId, visitorName, passCode) {
 // Reject Confirm
 function confirmRejectPass() {
   const reason = document.getElementById('rejectReasonInput').value.trim();
-
   if (!reason) {
     showToast('Please enter a rejection reason.', 'danger');
     return;
@@ -151,27 +150,55 @@ function confirmRejectPass() {
   .then(res => res.json())
   .then(data => {
     if (data.success) {
-      // ✅ Update row instantly
       const row = document.getElementById(`request-row-${currentSelectedPassId}`);
       row.setAttribute('data-status', 'rejected');
       row.querySelector('.badge').className = 'badge status-rejected';
       row.querySelector('.badge').innerHTML = '<span class="badge-dot"></span> Rejected';
+      row.querySelector('.action-btns').innerHTML = '';
       showToast('Pass rejected successfully!', 'info');
+      closeAllModals(); // ✅ move inside success
     } else {
       showToast('Error: ' + data.error, 'danger');
     }
   });
-
-  closeAllModals();
 }
 
 
 
 
-// View Pass Details Modal
 function viewPassDetails(passId) {
-  openModal('viewPassDetailModal');
+  openModal('viewPassDetailModal'); // use your modal system
+
+  // Show temporary loading text
+  document.getElementById('modal-pass-code').textContent = 'Loading...';
+  document.getElementById('modal-status').textContent = '';
+  document.getElementById('modal-visitor').textContent = '';
+  document.getElementById('modal-valid-dates').textContent = '';
+  document.getElementById('modal-check-in').textContent = '';
+  document.getElementById('modal-check-out').textContent = '';
+
+  // Fetch details from passes.php
+  fetch(`passes.php?detail_id=${passId}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        document.getElementById('modal-pass-code').textContent = data.pass.pass_number;
+        document.getElementById('modal-status').textContent = data.pass.status;
+        document.getElementById('modal-visitor').textContent = data.pass.name;
+        document.getElementById('modal-valid-dates').textContent = data.pass.start_date + " to " + data.pass.end_date;
+        document.getElementById('modal-check-in').textContent = data.pass.check_in || '—';
+        document.getElementById('modal-check-out').textContent = data.pass.check_out || '—';
+      } else {
+        document.getElementById('modal-pass-code').textContent = data.error;
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      document.getElementById('modal-pass-code').textContent = 'Failed to load details';
+    });
 }
+
+
 
 // Visitor History Modal Launcher
 function triggerVisitorHistory(visitorName, visitorEmail) {
@@ -345,6 +372,3 @@ function loadPageData(pageNumber) {
       document.querySelector(".data-table tbody").innerHTML = html;
     });
 }
-
-
-

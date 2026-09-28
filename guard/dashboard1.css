@@ -8,7 +8,44 @@ body {
   display: flex;
   height: 100vh;
 }
+/* Dashboard Badges */
+.badge-pending {
+    background-color: #FEF3C7;
+    color: #D97706;
+    font-weight: 600;
+    padding: 0.4em 0.8em;
+    border-radius: 30px;
+}
 
+.badge-approved {
+    background-color: #D1FAE5;
+    color: #059669;
+    font-weight: 600;
+    padding: 0.4em 0.8em;
+    border-radius: 30px;
+}
+
+.badge-rejected {
+    background-color: #FEE2E2;
+    color: #DC2626;
+    font-weight: 600;
+    padding: 0.4em 0.8em;
+    border-radius: 30px;
+}
+/* Buttons & Action Icons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-speed);
+}
 
 .sidebar {
   width: 220px;
@@ -165,6 +202,42 @@ table tbody tr {
 .edit { color: #2196F3; }
 .approve { color: #2EC486; }
 .delete { color: #F44336; }
+.pagination-info {
+  font-weight: 500;
+  margin-right: 10px;
+  color: #555;
+}
+
+.page-btn {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  color: #1F2837;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.page-btn.active {
+  background: #2EC486;
+  color: #fff;
+  border-color: #2EC486;
+}
+
+.page-arrow {
+  background: #1F2837;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.page-arrow:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
 
 .pagination {
   display: flex;
