@@ -47,7 +47,7 @@ $recentPasses = $conn->query("
       <a href="dashboard.php" class="nav-item active"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
       <a href="pending_requests.php" class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i><span>Pending Requests</span></a>
       <a href="passes.php" class="nav-item"><i class="fa-solid fa-id-card"></i><span>All Passes</span></a>
-      <a href="visitors.html" class="nav-item"><i class="fa-solid fa-users-gear"></i><span>Visitor Management</span></a>
+      <a href="visitors.php" class="nav-item"><i class="fa-solid fa-users-gear"></i><span>Visitor Management</span></a>
       <div class="menu-label">Account</div>
       <a href="profile.html" class="nav-item"><i class="fa-solid fa-user-shield"></i><span>Admin Profile</span></a>
       <a href="../../home/login.php" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
@@ -139,7 +139,9 @@ $recentPasses = $conn->query("
                 <td><span class="badge status-<?= strtolower($p['status']) ?>"><span class="badge-dot"></span> <?= htmlspecialchars($p['status']) ?></span></td>
                 <td>
                   <div class="action-btns">
-                    <button class="icon-action-btn view-btn" title="View Details" onclick="viewPassDetails('<?= $p['id'] ?>')"><i class="fa-regular fa-eye"></i></button>
+                        <button class="icon-action-btn view-btn" onclick="viewPassDetails(<?= $p['id'] ?>)">
+                          <i class="fa-regular fa-eye"></i>
+                        </button>
                   </div>
                 </td>
               </tr>
@@ -150,6 +152,28 @@ $recentPasses = $conn->query("
       </section>
 
     </main>
+  </div>
+</div>
+
+
+<!-- View Pass Details Modal -->
+<div class="modal-backdrop" id="viewPassDetailModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="modal-title"><i class="fa-solid fa-id-card"></i> Pass Audit & Check-In Log</h3>
+      <button class="close-modal-btn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-item"><span class="label">Pass Code &ensp; &ensp; &ensp; &ensp; &ensp; &nbsp; &nbsp; :   </span><span class="value" id="modal-pass-code"></span></div>
+      <div class="detail-item"><span class="label">Status &ensp;  &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp;:  </span><span class="value" id="modal-status"></span></div>
+      <div class="detail-item"><span class="label">Visitor  &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &nbsp; &nbsp; &nbsp;:  </span><span class="value" id="modal-visitor"></span></div>
+      <div class="detail-item"><span class="label">Valid Dates  &ensp; &ensp; &ensp; &ensp; &ensp; &nbsp;:  </span><span class="value" id="modal-valid-dates"></span></div>
+      <div class="detail-item"><span class="label">Guard Check-In  &ensp; &nbsp;  &nbsp; &nbsp;:  </span><span class="value" id="modal-check-in"></span></div>
+      <div class="detail-item"><span class="label">Guard Check-Out &nbsp; &nbsp; &nbsp;:  </span><span class="value" id="modal-check-out"></span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-modal-close">Close</button>
+    </div>
   </div>
 </div>
 

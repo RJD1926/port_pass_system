@@ -120,7 +120,7 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
           <i class="fa-solid fa-id-card"></i>
           <span>All Passes</span>
         </a>
-        <a href="visitors.html" class="nav-item">
+        <a href="visitors.php" class="nav-item">
           <i class="fa-solid fa-users-gear"></i>
           <span>Visitor Management</span>
         </a>
@@ -238,8 +238,6 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <button class="icon-action-btn view-btn" onclick="viewPassDetails(<?= $pass['id'] ?>)">
                           <i class="fa-regular fa-eye"></i>
                         </button>
-
-
                       </div>
                     </td>
                   </tr>
@@ -275,29 +273,33 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
   </div>
 
   <!-- View Pass Details Modal -->
-<div class="modal-backdrop" id="viewPassDetailModal" style="display:none;">
+<div class="modal-backdrop" id="viewPassDetailModal">
   <div class="modal-dialog">
     <div class="modal-header">
-      <h3><i class="fa-solid fa-id-card"></i> Pass Audit & Check-In Log</h3>
+      <h3 class="modal-title"><i class="fa-solid fa-id-card"></i> Pass Audit & Check-In Log</h3>
       <button class="close-modal-btn">&times;</button>
     </div>
     <div class="modal-body">
-      <div class="detail-item"><span class="label">Pass Code</span><span class="value" id="modal-pass-code"></span></div>
-      <div class="detail-item"><span class="label">Status</span><span class="value" id="modal-status"></span></div>
-      <div class="detail-item"><span class="label">Visitor</span><span class="value" id="modal-visitor"></span></div>
-      <div class="detail-item"><span class="label">Valid Dates</span><span class="value" id="modal-valid-dates"></span></div>
-      <div class="detail-item"><span class="label">Guard Check-In</span><span class="value" id="modal-check-in"></span></div>
-      <div class="detail-item"><span class="label">Guard Check-Out</span><span class="value" id="modal-check-out"></span></div>
+      <div class="detail-item"><span class="label">Pass Code &ensp; &ensp; &ensp; &ensp; &ensp; &nbsp; &nbsp; :   </span><span class="value" id="modal-pass-code"></span></div>
+      <div class="detail-item"><span class="label">Status &ensp;  &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp;:  </span><span class="value" id="modal-status"></span></div>
+      <div class="detail-item"><span class="label">Visitor  &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &nbsp; &nbsp; &nbsp;:  </span><span class="value" id="modal-visitor"></span></div>
+      <div class="detail-item"><span class="label">Valid Dates  &ensp; &ensp; &ensp; &ensp; &ensp; &nbsp;:  </span><span class="value" id="modal-valid-dates"></span></div>
+      <div class="detail-item"><span class="label">Guard Check-In  &ensp; &nbsp;  &nbsp; &nbsp;:  </span><span class="value" id="modal-check-in"></span></div>
+      <div class="detail-item"><span class="label">Guard Check-Out &nbsp; &nbsp; &nbsp;:  </span><span class="value" id="modal-check-out"></span></div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-modal-close">Close</button>
     </div>
   </div>
 </div>
-<script>
-  initPagination(<?php echo $totalPages; ?>);
-</script>
 
+
+  <!-- Initialize pagination dynamically -->
+  <script>
+    initPagination(<?php echo $totalPages; ?>);
+  </script>
+
+  <!-- Load main.js which contains viewPassDetails and other logic -->
   <script src="../js/main.js"></script>
 </body>
 </html>

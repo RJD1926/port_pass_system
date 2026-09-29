@@ -200,40 +200,92 @@ function viewPassDetails(passId) {
 
 
 
-// Visitor History Modal Launcher
-function triggerVisitorHistory(visitorName, visitorEmail) {
-  const nameEl = document.getElementById('historyVisitorName');
-  const emailEl = document.getElementById('historyVisitorEmail');
-  if (nameEl) nameEl.textContent = visitorName;
-  if (emailEl) emailEl.textContent = visitorEmail;
 
+// Visitor History Modal Launcher
+function triggerVisitorHistory(id) {
   openModal('visitorHistoryModal');
+  fetch('visitors.php', {
+    method: 'POST',
+    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+    body: new URLSearchParams({action:'history', id})
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    if(data.success){
+      document.getElementById('historyVisitorName').textContent = data.visitor.name;
+      document.getElementById('historyVisitorEmail').textContent = data.visitor.email;
+      const tbody = document.querySelector('#visitorHistoryModal .data-table tbody');
+      tbody.innerHTML = '';
+      if(data.passes.length){
+        data.passes.forEach(p=>{
+          tbody.innerHTML += `
+            <tr>
+              <td><span class="pass-code">${p.pass_number}</span></td>
+              <td>${p.destination}</td>
+              <td><span class="badge status-${p.status.toLowerCase()}"><span class="badge-dot"></span> ${p.status}</span></td>
+              <td>${new Date(p.applied_at).toLocaleDateString()}</td>
+            </tr>`;
+        });
+      } else {
+        tbody.innerHTML = '<tr><td colspan="4">No passes found.</td></tr>';
+      }
+    }
+  });
 }
 
 // Edit Visitor Modal
-function triggerEditVisitor(name, email, phone) {
-  const nameInput = document.getElementById('editVisitorName');
-  const emailInput = document.getElementById('editVisitorEmail');
-  const phoneInput = document.getElementById('editVisitorPhone');
-
-  if (nameInput) nameInput.value = name;
-  if (emailInput) emailInput.value = email;
-  if (phoneInput) phoneInput.value = phone;
-
+function triggerEditVisitor(id){
   openModal('editVisitorModal');
+  fetch('visitors.php', {
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({action:'history', id})
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    if(data.success){
+      document.getElementById('editVisitorName').value = data.visitor.name;
+      document.getElementById('editVisitorEmail').value = data.visitor.email;
+      document.getElementById('editVisitorPhone').value = data.visitor.phone || '';
+      document.getElementById('editVisitorModal').dataset.visitorId = id;
+    }
+  });
 }
-
-function saveVisitorChanges() {
-  closeAllModals();
-  showToast('Visitor account updated successfully.', 'success');
+// save visitor changes
+function saveVisitorChanges(){
+  const id = document.getElementById('editVisitorModal').dataset.visitorId;
+  const payload = new URLSearchParams({
+    action:'update',
+    id,
+    name:document.getElementById('editVisitorName').value,
+    email:document.getElementById('editVisitorEmail').value,
+    phone:document.getElementById('editVisitorPhone').value
+  });
+  fetch('visitors.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:payload})
+    .then(res=>res.json())
+    .then(data=>{
+      if(data.success){ location.reload(); }
+    });
 }
 
 // Delete Visitor Handler
-function confirmDeleteVisitor(name) {
-  if (confirm(`Are you sure you want to delete visitor "${name}" and archive their history?`)) {
-    showToast(`Visitor "${name}" deleted.`, 'danger');
+function confirmDeleteVisitor(id){
+  if(confirm("Delete this visitor?")){
+    fetch('visitors.php',{
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({action:'delete',id})
+    })
+    .then(res=>res.json())
+    .then(data=>{
+      if(data.success){
+        showToast('Visitor deleted.','danger');
+        setTimeout(()=>location.reload(),1000);
+      }
+    });
   }
 }
+
 
 // Table Search & Filtering Logic
 document.addEventListener('DOMContentLoaded', () => {

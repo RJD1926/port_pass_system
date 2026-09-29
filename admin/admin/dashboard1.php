@@ -38,7 +38,7 @@
           <i class="fa-solid fa-id-card"></i>
           <span>All Passes</span>
         </a>
-        <a href="visitors.html" class="nav-item">
+        <a href="visitors.php" class="nav-item">
           <i class="fa-solid fa-users-gear"></i>
           <span>Visitors</span>
         </a>

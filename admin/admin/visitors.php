@@ -1,3 +1,68 @@
+<?php
+require_once '../../visitor/includes/db_connect.php';
+
+// Handle AJAX actions
+if (isset($_POST['action'])) {
+    header('Content-Type: application/json');
+
+    if ($_POST['action'] === 'history') {
+        $id = (int)$_POST['id'];
+        $stmt = $conn->prepare("SELECT name,email,phone FROM users WHERE id=? AND role='visitor'");
+        $stmt->execute([$id]);
+        $visitor = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($visitor) {
+            $passes = $conn->prepare("SELECT pass_number,destination,status,applied_at FROM passes WHERE visitor_id=? ORDER BY applied_at DESC");
+            $passes->execute([$id]);
+            echo json_encode(['success'=>true,'visitor'=>$visitor,'passes'=>$passes->fetchAll(PDO::FETCH_ASSOC)]);
+        } else {
+            echo json_encode(['success'=>false,'error'=>'Visitor not found']);
+        }
+        exit;
+    }
+
+    if ($_POST['action'] === 'update') {
+        $id    = (int)$_POST['id'];
+        $name  = $_POST['name'];
+        $email = $_POST['email'];
+        $phone = $_POST['phone'];
+
+        $stmt = $conn->prepare("UPDATE users SET name=?, email=?, phone=? WHERE id=? AND role='visitor'");
+        $ok = $stmt->execute([$name,$email,$phone,$id]);
+        echo json_encode(['success'=>$ok]);
+        exit;
+    }
+
+    if ($_POST['action'] === 'delete') {
+    $id = (int)$_POST['id'];
+
+    // Mark visitor as inactive instead of deleting
+    $stmt = $conn->prepare("UPDATE users SET is_active=0 WHERE id=? AND role='visitor'");
+    $ok = $stmt->execute([$id]);
+
+    echo json_encode(['success'=>$ok]);
+    exit;
+  }
+
+}
+
+// Normal page load: fetch all visitors
+$stmt = $conn->prepare("
+    SELECT u.id, u.name, u.email, u.phone, u.created_at,
+           COUNT(p.id) AS total_passes,
+           MAX(p.applied_at) AS last_activity
+    FROM users u
+    LEFT JOIN passes p ON u.id = p.visitor_id
+    WHERE u.role = 'visitor'
+    GROUP BY u.id
+    ORDER BY u.created_at DESC
+");
+$stmt->execute();
+$visitors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,7 +100,7 @@
           <i class="fa-solid fa-id-card"></i>
           <span>All Passes</span>
         </a>
-        <a href="visitors.html" class="nav-item active">
+        <a href="visitors.php" class="nav-item active">
           <i class="fa-solid fa-users-gear"></i>
           <span>Visitor Management</span>
         </a>
@@ -109,98 +174,39 @@
                 </tr>
               </thead>
               <tbody>
-
-                <!-- Visitor 1 -->
+                <?php foreach ($visitors as $v): ?>
                 <tr>
                   <td>
                     <div class="visitor-cell">
-                      <div class="visitor-avatar">GC</div>
+                      <div class="visitor-avatar"><?= strtoupper(substr($v['name'],0,2)) ?></div>
                       <div class="visitor-details">
-                        <span class="visitor-name">Gend Pass Container</span>
-                        <span class="visitor-email">gend.pass@freight.com</span>
+                        <span class="visitor-name"><?= htmlspecialchars($v['name']) ?></span>
+                        <span class="visitor-email"><?= htmlspecialchars($v['email']) ?></span>
                       </div>
                     </div>
                   </td>
-                  <td>+1 (555) 019-2834</td>
-                  <td>Jan 12, 2026</td>
-                  <td><span class="badge status-used"><span class="badge-dot"></span> 8 Passes</span></td>
-                  <td>Apr 10, 2026</td>
+                  <td><?= htmlspecialchars($v['phone']) ?></td>
+                  <td><?= date("M d, Y", strtotime($v['created_at'])) ?></td>
+                  <td><span class="badge status-used"><span class="badge-dot"></span> <?= $v['total_passes'] ?> Passes</span></td>
+                  <td><?= $v['last_activity'] ? date("M d, Y", strtotime($v['last_activity'])) : '—' ?></td>
                   <td>
                     <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Pass History" onclick="triggerVisitorHistory('Gend Pass Container', 'gend.pass@freight.com')">
+                      <button class="icon-action-btn view-btn" onclick="triggerVisitorHistory(<?= $v['id'] ?>)">
                         <i class="fa-solid fa-clock-rotate-left"></i>
                       </button>
-                      <button class="icon-action-btn" style="color: var(--color-primary-light);" title="Edit Profile" onclick="triggerEditVisitor('Gend Pass Container', 'gend.pass@freight.com', '+1 (555) 019-2834')">
+                      <button class="icon-action-btn" style="color: var(--color-primary-light);" onclick="triggerEditVisitor(<?= $v['id'] ?>)">
                         <i class="fa-regular fa-pen-to-square"></i>
                       </button>
-                      <button class="icon-action-btn delete-btn" title="Delete Visitor" onclick="confirmDeleteVisitor('Gend Pass Container')">
+                      <button class="icon-action-btn delete-btn" onclick="confirmDeleteVisitor(<?= $v['id'] ?>)">
                         <i class="fa-regular fa-trash-can"></i>
                       </button>
                     </div>
                   </td>
                 </tr>
+                <?php endforeach; ?>
+                </tbody>
 
-                <!-- Visitor 2 -->
-                <tr>
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">GF</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Global Freight Corp</span>
-                        <span class="visitor-email">contact@globalfreight.com</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td>+1 (555) 392-8812</td>
-                  <td>Feb 04, 2026</td>
-                  <td><span class="badge status-approved"><span class="badge-dot"></span> 14 Passes</span></td>
-                  <td>Jul 24, 2026</td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Pass History" onclick="triggerVisitorHistory('Global Freight Corp', 'contact@globalfreight.com')">
-                        <i class="fa-solid fa-clock-rotate-left"></i>
-                      </button>
-                      <button class="icon-action-btn" style="color: var(--color-primary-light);" title="Edit Profile" onclick="triggerEditVisitor('Global Freight Corp', 'contact@globalfreight.com', '+1 (555) 392-8812')">
-                        <i class="fa-regular fa-pen-to-square"></i>
-                      </button>
-                      <button class="icon-action-btn delete-btn" title="Delete Visitor" onclick="confirmDeleteVisitor('Global Freight Corp')">
-                        <i class="fa-regular fa-trash-can"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
 
-                <!-- Visitor 3 -->
-                <tr>
-                  <td>
-                    <div class="visitor-cell">
-                      <div class="visitor-avatar">OL</div>
-                      <div class="visitor-details">
-                        <span class="visitor-name">Oceanic Logistics</span>
-                        <span class="visitor-email">info@oceaniclogistics.org</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td>+1 (555) 872-1190</td>
-                  <td>Mar 19, 2026</td>
-                  <td><span class="badge status-used"><span class="badge-dot"></span> 5 Passes</span></td>
-                  <td>Jul 18, 2026</td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="icon-action-btn view-btn" title="View Pass History" onclick="triggerVisitorHistory('Oceanic Logistics', 'info@oceaniclogistics.org')">
-                        <i class="fa-solid fa-clock-rotate-left"></i>
-                      </button>
-                      <button class="icon-action-btn" style="color: var(--color-primary-light);" title="Edit Profile" onclick="triggerEditVisitor('Oceanic Logistics', 'info@oceaniclogistics.org', '+1 (555) 872-1190')">
-                        <i class="fa-regular fa-pen-to-square"></i>
-                      </button>
-                      <button class="icon-action-btn delete-btn" title="Delete Visitor" onclick="confirmDeleteVisitor('Oceanic Logistics')">
-                        <i class="fa-regular fa-trash-can"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-
-              </tbody>
             </table>
           </div>
         </section>
