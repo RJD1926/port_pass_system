@@ -4,12 +4,14 @@ const ROWS_PER_PAGE = 10;
 
 // Elements
 const tbody = document.querySelector('tbody');
-const searchBar = document.querySelector('.search-bar');
-const filterSelect = document.querySelector('.status-filter');
+// const searchBar = document.querySelector('.search-bar');
+// const filterSelect = document.querySelector('.status-filter');
 const showingCount = document.getElementById('showing-count');
 const pagesContainer = document.querySelector('.pages');
 const prevBtn = document.querySelector('.prev');
 const nextBtn = document.querySelector('.next');
+const searchBar = document.getElementById('passSearch');
+const filterTabs = document.querySelectorAll('#passFilterTabs .nav-link');
 
 let allRows = []; // will hold DOM rows
 let currentPage = 1;
@@ -75,22 +77,46 @@ async function loadPasses() {
 }
 
 // Filter logic
-function applyFilterAndPagination() {
-  const searchText = (searchBar.value || '').toLowerCase();
-  const filterValue = (filterSelect.value || '').toLowerCase();
+// function applyFilterAndPagination() {
+//   const searchText = (searchBar.value || '').toLowerCase();
+//   const filterValue = (filterSelect.value || '').toLowerCase();
 
-  filteredIndexes = allRows.map((row, idx) => {
-    const name = (row.cells[0].textContent || '').toLowerCase();
-    const status = (row.cells[3].textContent || '').toLowerCase();
+//   filteredIndexes = allRows.map((row, idx) => {
+//     const name = (row.cells[0].textContent || '').toLowerCase();
+//     const status = (row.cells[3].textContent || '').toLowerCase();
 
-    const matchesSearch = name.includes(searchText);
-    const matchesFilter = filterValue === 'filter cleared passes' || status.includes(filterValue);
+//     const matchesSearch = name.includes(searchText);
+//     const matchesFilter = filterValue === 'filter cleared passes' || status.includes(filterValue);
 
-    return (matchesSearch && matchesFilter) ? idx : -1;
-  }).filter(i => i !== -1);
+//     return (matchesSearch && matchesFilter) ? idx : -1;
+//   }).filter(i => i !== -1);
 
-  renderPage(1);
-}
+//   renderPage(1);
+// }
+
+// 🔹 Elements
+
+
+// 🔹 Handle filter clicks
+filterTabs.forEach(tab => {
+  tab.addEventListener('click', (e) => {
+    e.preventDefault();
+    const url = new URL(window.location.href);
+    const filter = tab.getAttribute('href').split('=')[1]; // get filter value
+    url.searchParams.set('filter', filter);
+    url.searchParams.set('search', searchBar.value); // preserve search text
+    window.location.href = url.toString();
+  });
+});
+
+// 🔹 Instant search (trigger on typing)
+searchBar?.addEventListener('input', () => {
+  const url = new URL(window.location.href);
+  url.searchParams.set('search', searchBar.value);
+  const currentFilter = url.searchParams.get('filter') || 'all';
+  url.searchParams.set('filter', currentFilter);
+  window.location.href = url.toString();
+});
 
 
 
@@ -172,7 +198,7 @@ function renderPage(page) {
   // Show count
   showingCount.textContent = `${pageIndexes.length} of ${filteredIndexes.length}`;
 
-  // ✅ Only call renderPagination here
+  // Only call renderPagination here
   const totalPages = Math.max(1, Math.ceil(filteredIndexes.length / ROWS_PER_PAGE));
   renderPagination(totalPages, page);
 }

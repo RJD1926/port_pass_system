@@ -271,6 +271,86 @@ table tbody tr {
 }
 
 
+/* 🔹 Filter Tabs Styling */
+/* Remove list dots */
+#passFilterTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#passFilterTabs .nav-item {
+  list-style: none;
+}
+
+/* Filters + search bar in one line */
+.filters-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap; /* keep them side by side */
+}
+
+/* Limit search bar width */
+.search-form {
+  max-width: 300px;
+}
+
+/* Pill styling */
+#passFilterTabs .nav-link {
+  background-color: #021d38e9;   /* light gray background */
+  color: #f4f4f6;              /* dark text for visibility */
+  border: 1px solid #0f6bc7;   /* clear border */
+  border-radius: 20px;         /* pill shape */
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  transition: all 0.2s ease-in-out;
+}
+
+#passFilterTabs .nav-link:hover {
+  background-color: #e9ecef;   /* darker hover */
+  color: #000;
+  border-color: #adb5bd;
+  text-decoration: none;
+}
+
+#passFilterTabs .nav-link.active {
+  background-color: #2EC486; /* green */
+  color: #bb1f1f;
+  border-color: #2EC486;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(46,196,134,0.3);
+}
+
+/* Optional: Different colors for active states */
+#passFilterTabs .nav-link[data-filter="Approved"].active {
+  background-color: #198754;   /* green */
+  border-color: #198754;
+}
+
+#passFilterTabs .nav-link[data-filter="Pending"].active {
+  background-color: #ffc107;   /* yellow */
+  border-color: #ffc107;
+  color: #212529;
+}
+
+#passFilterTabs .nav-link[data-filter="Rejected"].active {
+  background-color: #dc3545;   /* red */
+  border-color: #dc3545;
+}
+
+#passFilterTabs .nav-link[data-filter="Expired"].active {
+  background-color: #6c757d;   /* gray */
+  border-color: #6c757d;
+}
+#passFilterTabs .nav-link {
+  text-decoration: none;   /* remove underline */
+}
+#passFilterTabs .nav-link:hover {
+  text-decoration: none;   /* ensure no underline on hover */
+}
+
+
 @media (max-width: 800px) {
   .container { flex-direction: column; height: auto; }
   .sidebar { width: 100%; height: auto; position: relative; }

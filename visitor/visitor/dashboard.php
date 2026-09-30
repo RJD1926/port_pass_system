@@ -184,6 +184,8 @@ require_once '../includes/header.php';
                                                 <span class="badge badge-approved"><i class="bi bi-check-circle-fill me-1"></i>Approved</span>
                                             <?php elseif ($pass['status'] === 'Rejected'): ?>
                                                 <span class="badge badge-rejected"><i class="bi bi-x-circle-fill me-1"></i>Rejected</span>
+                                             <?php elseif ($pass['status'] === 'Expired'): ?>
+                                                <span class="badge badge-expired"><i class="bi bi-calendar-x-fill me-1"></i>Expired</span>
                                             <?php else: ?>
                                                 <span class="badge badge-pending"><i class="bi bi-clock-history me-1"></i>Pending</span>
                                             <?php endif; ?>

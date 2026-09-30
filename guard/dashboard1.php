@@ -94,8 +94,8 @@ if ($end - $start < 2) {
               <option value="Approved" <?= $filter==='Approved'?'selected':'' ?>>Approved</option>
               <option value="Pending" <?= $filter==='Pending'?'selected':'' ?>>Pending</option>
               <option value="Rejected" <?= $filter==='Rejected'?'selected':'' ?>>Rejected</option>
-              <!-- <option value="Used" <?= $filter==='Used'?'selected':'' ?>>Used</option>
-              <option value="Expired" <?= $filter==='Expired'?'selected':'' ?>>Expired</option> -->
+              <!-- <option value="Used" <?= $filter==='Used'?'selected':'' ?>>Used</option> -->
+              <option value="Expired" <?= $filter==='Expired'?'selected':'' ?>>Expired</option>
             </select>
             <button type="submit">Apply</button>
           </form>

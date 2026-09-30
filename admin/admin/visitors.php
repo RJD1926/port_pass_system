@@ -36,8 +36,16 @@ if (isset($_POST['action'])) {
     if ($_POST['action'] === 'delete') {
     $id = (int)$_POST['id'];
 
-    // Mark visitor as inactive instead of deleting
-    $stmt = $conn->prepare("UPDATE users SET is_active=0 WHERE id=? AND role='visitor'");
+    // First delete check-in/out records linked to visitor's passes
+    $stmt = $conn->prepare("DELETE FROM pass_visits WHERE pass_id IN (SELECT id FROM passes WHERE visitor_id=?)");
+    $stmt->execute([$id]);
+
+    // Then delete passes linked to visitor
+    $stmt = $conn->prepare("DELETE FROM passes WHERE visitor_id=?");
+    $stmt->execute([$id]);
+
+    // Finally delete the visitor itself
+    $stmt = $conn->prepare("DELETE FROM users WHERE id=? AND role='visitor'");
     $ok = $stmt->execute([$id]);
 
     echo json_encode(['success'=>$ok]);
@@ -227,11 +235,11 @@ $visitors = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="pass-detail-summary">
           <div class="detail-item">
             <span class="label">Visitor</span>
-            <span class="value" id="historyVisitorName">Gend Pass Container</span>
+            <span class="value" id="historyVisitorName"> </span>
           </div>
           <div class="detail-item">
             <span class="label">Email</span>
-            <span class="value" id="historyVisitorEmail">gend.pass@freight.com</span>
+            <span class="value" id="historyVisitorEmail"> </span>
           </div>
         </div>
 

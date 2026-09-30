@@ -17,10 +17,36 @@ if (isset($_SESSION['pass_success'])) {
     unset($_SESSION['pass_success']);
 }
 
+// 🔹 Auto-update expired passes before fetching
 try {
-    // Fetch all passes applied by this visitor
-    $stmt = $conn->prepare("SELECT * FROM passes WHERE visitor_id = ? ORDER BY applied_at DESC");
-    $stmt->execute([$visitor_id]);
+    $conn->exec("
+        UPDATE passes 
+        SET status = 'Expired' 
+        WHERE status = 'Approved' 
+          AND end_date < CURDATE()
+    ");
+
+    // Handle search + filter
+    $search = isset($_GET['search']) ? trim($_GET['search']) : '';
+    $filter = isset($_GET['filter']) ? $_GET['filter'] : 'all';
+
+    $sql = "SELECT * FROM passes WHERE visitor_id = :visitor_id";
+    $params = [':visitor_id' => $visitor_id];
+
+    if ($search !== '') {
+        $sql .= " AND (pass_number LIKE :search OR destination LIKE :search OR purpose LIKE :search)";
+        $params[':search'] = "%$search%";
+    }
+
+    if ($filter !== 'all') {
+        $sql .= " AND status = :filter";
+        $params[':filter'] = $filter;
+    }
+
+    $sql .= " ORDER BY applied_at DESC";
+
+    $stmt = $conn->prepare($sql);
+    $stmt->execute($params);
     $my_passes = $stmt->fetchAll();
 } catch (PDOException $e) {
     $my_passes = [];
@@ -29,6 +55,8 @@ try {
 // Include header template
 require_once '../includes/header.php';
 ?>
+
+
 
 <div class="row g-4">
     <!-- Sidebar Menu -->
@@ -63,6 +91,8 @@ require_once '../includes/header.php';
         </div>
     </div>
     
+
+    
     <!-- Main Content -->
     <div class="col-lg-9">
         <div class="card custom-card">
@@ -84,16 +114,29 @@ require_once '../includes/header.php';
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 <?php endif; ?>
+                
+                   <!-- Filters + Search in one line -->
+                    <div class="row mb-3 align-items-center no-print">
+                    <!-- Filters -->
+                    <div class="col-md-8">
+                        <ul class="nav nav-pills gap-2" id="passFilterTabs">
+                        <li class="nav-item"><a class="nav-link <?= ($filter==='all'?'active':'') ?>" href="?filter=all">All</a></li>
+                        <li class="nav-item"><a class="nav-link <?= ($filter==='Approved'?'active':'') ?>" href="?filter=Approved">Approved</a></li>
+                        <li class="nav-item"><a class="nav-link <?= ($filter==='Pending'?'active':'') ?>" href="?filter=Pending">Pending</a></li>
+                        <li class="nav-item"><a class="nav-link <?= ($filter==='Rejected'?'active':'') ?>" href="?filter=Rejected">Rejected</a></li>
+                        <li class="nav-item"><a class="nav-link <?= ($filter==='Expired'?'active':'') ?>" href="?filter=Expired">Expired</a></li>
+                        </ul>
+                    </div>
 
-                <!-- Search and Filtering -->
-                <div class="row mb-3 justify-content-end no-print">
-                    <div class="col-md-6 col-lg-4">
+                    <!-- Search -->
+                    <div class="col-md-4">
                         <div class="input-group">
-                            <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
-                            <input type="text" class="form-control" id="passSearch" placeholder="Search pass, destination...">
+                        <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+                        <input type="text" class="form-control" id="passSearch" placeholder="Search pass, destination...">
                         </div>
                     </div>
-                </div>
+                    </div>
+
 
                 <?php if (empty($my_passes)): ?>
                     <div class="text-center py-5">
@@ -136,6 +179,8 @@ require_once '../includes/header.php';
                                                 <span class="badge badge-approved"><i class="bi bi-check-circle-fill me-1"></i>Approved</span>
                                             <?php elseif ($pass['status'] === 'Rejected'): ?>
                                                 <span class="badge badge-rejected"><i class="bi bi-x-circle-fill me-1"></i>Rejected</span>
+                                             <?php elseif ($pass['status'] === 'Expired'): ?>
+                                                <span class="badge badge-expired"><i class="bi bi-calendar-x-fill me-1"></i>Expired</span>
                                             <?php else: ?>
                                                 <span class="badge badge-pending"><i class="bi bi-clock-history me-1"></i>Pending</span>
                                             <?php endif; ?>

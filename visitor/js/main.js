@@ -471,3 +471,24 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+document.addEventListener('DOMContentLoaded', () => {
+  const filterTabs = document.querySelectorAll('#passFilterTabs .nav-link');
+  filterTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      filterTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const filter = tab.getAttribute('data-filter');
+      const search = document.getElementById('passSearch').value;
+
+      fetch(`my-pass.php?filter=${filter}&search=${encodeURIComponent(search)}`)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, "text/html");
+          document.getElementById('passTableBody').innerHTML =
+            doc.getElementById('passTableBody').innerHTML;
+        });
+    });
+  });
+});

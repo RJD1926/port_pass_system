@@ -1,6 +1,15 @@
 <?php
 require_once '../../visitor/includes/db_connect.php';
 
+
+// 🔹 Auto-update expired passes before anything else
+$conn->exec("
+    UPDATE passes 
+    SET status = 'Expired' 
+    WHERE status = 'Approved' 
+      AND end_date < CURDATE()
+");
+
 // If detail_id is requested, return JSON for modal
 if (isset($_GET['detail_id'])) {
     $id = (int)$_GET['detail_id'];
@@ -189,7 +198,7 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <button class="tab-pill" data-filter="approved">Approved</button>
                 <button class="tab-pill" data-filter="pending">Pending</button>
                 <button class="tab-pill" data-filter="rejected">Rejected</button>
-                <!-- <button class="tab-pill" data-filter="expired">Expired</button> -->
+                <button class="tab-pill" data-filter="expired">Expired</button>
               </div>
             </div>
           </div>
