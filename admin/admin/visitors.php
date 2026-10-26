@@ -55,18 +55,51 @@ if (isset($_POST['action'])) {
 }
 
 // Normal page load: fetch all visitors
-$stmt = $conn->prepare("
-    SELECT u.id, u.name, u.email, u.phone, u.created_at,
-           COUNT(p.id) AS total_passes,
-           MAX(p.applied_at) AS last_activity
-    FROM users u
-    LEFT JOIN passes p ON u.id = p.visitor_id
-    WHERE u.role = 'visitor'
-    GROUP BY u.id
-    ORDER BY u.created_at DESC
-");
-$stmt->execute();
+// Search
+$search = trim($_GET['search'] ?? '');
+
+$sql = "
+SELECT
+    u.id,
+    u.name,
+    u.email,
+    u.phone,
+    u.created_at,
+    COUNT(p.id) AS total_passes,
+    MAX(p.applied_at) AS last_activity
+FROM users u
+LEFT JOIN passes p ON u.id = p.visitor_id
+WHERE u.role = 'visitor'
+";
+
+$params = [];
+
+if (!empty($search)) {
+    $sql .= "
+    AND (
+        u.name LIKE ?
+        OR u.email LIKE ?
+        OR u.phone LIKE ?
+    )
+    ";
+
+    $searchTerm = "%{$search}%";
+
+    $params[] = $searchTerm;
+    $params[] = $searchTerm;
+    $params[] = $searchTerm;
+}
+
+$sql .= "
+GROUP BY u.id
+ORDER BY u.created_at DESC
+";
+
+$stmt = $conn->prepare($sql);
+$stmt->execute($params);
+
 $visitors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 
 

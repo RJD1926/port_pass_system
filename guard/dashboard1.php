@@ -7,6 +7,12 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'guard') {
     exit;
 }
 
+$conn->exec("
+    UPDATE passes
+    SET status='Expired'
+    WHERE status='Approved'
+    AND end_date <= CURDATE()
+");
 $recordsPerPage = 10; // Number of records to display per page
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $filter = isset($_GET['filter']) ? $_GET['filter'] : 'all';
@@ -136,18 +142,44 @@ if ($end - $start < 2) {
                   <td><?= htmlspecialchars($row['vehicle_number']); ?></td>
                    <td class="pe-4">
                       <?php if ($row['status'] === 'Approved'): ?>
-                          <span class="badge badge-approved"><i class="bi bi-check-circle-fill me-1"></i>Approved</span>
+
+                          <span class="badge badge-approved">
+                              <i class="bi bi-check-circle-fill me-1"></i>Approved
+                          </span>
+
                       <?php elseif ($row['status'] === 'Rejected'): ?>
-                          <span class="badge badge-rejected"><i class="bi bi-x-circle-fill me-1"></i>Rejected</span>
-                      <?php else: ?>
-                          <span class="badge badge-pending"><i class="bi bi-clock-history me-1"></i>Pending</span>
+
+                          <span class="badge badge-rejected">
+                              <i class="bi bi-x-circle-fill me-1"></i>Rejected
+                          </span>
+
+                      <?php elseif ($row['status'] === 'Expired'): ?>
+
+                          <span class="badge badge-expired">
+                              <i class="bi bi-exclamation-circle-fill me-1"></i>Expired
+                          </span>
+
+                      <?php elseif ($row['status'] === 'Pending'): ?>
+
+                          <span class="badge badge-pending">
+                              <i class="bi bi-clock-history me-1"></i>Pending
+                          </span>
+
                       <?php endif; ?>
                   </td>
                   <!-- <td><?= $row['remarks'] ? htmlspecialchars($row['remarks']) : '-'; ?></td> -->
                   <td><?= $row['visit_count']; ?></td>
                   <!-- <td><?= htmlspecialchars($row['applied_at']); ?></td> -->
                   <td>
-                    <a href="visitor_detail.php?id=<?= $row['id']; ?>" class="btn">Edit</a>
+                    <?php if (
+                        $row['status'] !== 'Pending' &&
+                        $row['status'] !== 'Rejected' &&
+                        $row['status'] !== 'Expired'
+                    ): ?>
+                        <a href="visitor_detail.php?id=<?= $row['id']; ?>" class="btn">
+                            Edit
+                        </a>
+                    <?php endif; ?>
                   </td>
                 </tr>
               <?php endforeach; ?>

@@ -174,8 +174,8 @@ function viewPassDetails(passId) {
   document.getElementById('modal-status').textContent = '';
   document.getElementById('modal-visitor').textContent = '';
   document.getElementById('modal-valid-dates').textContent = '';
-  document.getElementById('modal-check-in').textContent = '';
-  document.getElementById('modal-check-out').textContent = '';
+  // document.getElementById('modal-check-in').textContent = '';
+  // document.getElementById('modal-check-out').textContent = '';
 
   // Fetch details from passes.php
   fetch(`passes.php?detail_id=${passId}`)
@@ -186,8 +186,8 @@ function viewPassDetails(passId) {
         document.getElementById('modal-status').textContent = data.pass.status;
         document.getElementById('modal-visitor').textContent = data.pass.name;
         document.getElementById('modal-valid-dates').textContent = data.pass.start_date + " to " + data.pass.end_date;
-        document.getElementById('modal-check-in').textContent = data.pass.check_in || '—';
-        document.getElementById('modal-check-out').textContent = data.pass.check_out || '—';
+        // document.getElementById('modal-check-in').textContent = data.pass.check_in || '—';
+        // document.getElementById('modal-check-out').textContent = data.pass.check_out || '—';
       } else {
         document.getElementById('modal-pass-code').textContent = data.error;
       }
@@ -289,46 +289,77 @@ function confirmDeleteVisitor(id){
 
 // Table Search & Filtering Logic
 document.addEventListener('DOMContentLoaded', () => {
-  const searchInput = document.getElementById('tableSearchInput');
-  const tabPills = document.querySelectorAll('.tab-pill[data-filter]');
 
-  function fetchData(query, filter) {
-    fetch(`passes.php?search=${encodeURIComponent(query)}&filter=${filter}`)
-      .then(res => res.text())
-      .then(html => {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(html, "text/html");
+    const searchInput = document.getElementById('tableSearchInput');
+    const tabPills = document.querySelectorAll('.tab-pill[data-filter]');
 
-        // Replace table rows
-        document.querySelector(".data-table tbody").innerHTML =
-          doc.querySelector(".data-table tbody").innerHTML;
+    function fetchData(query = '', filter = 'all') {
 
-        // Replace pagination
-        document.querySelector(".table-pagination").innerHTML =
-          doc.querySelector(".table-pagination").innerHTML;
-      });
-  }
+        const currentPage = window.location.pathname.split('/').pop();
 
-  if (searchInput) {
-    searchInput.addEventListener('input', () => {
-      const query = searchInput.value;
-      const filterValue = document.querySelector('.tab-pill.active[data-filter]')?.getAttribute('data-filter') || 'all';
-      fetchData(query, filterValue);
+        fetch(`${currentPage}?search=${encodeURIComponent(query)}&filter=${encodeURIComponent(filter)}`, {
+            method: 'GET'
+        })
+        .then(response => response.text())
+        .then(html => {
+
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+
+            // Replace table rows
+            const newTbody = doc.querySelector('.data-table tbody');
+            const currentTbody = document.querySelector('.data-table tbody');
+
+            if (newTbody && currentTbody) {
+                currentTbody.innerHTML = newTbody.innerHTML;
+            }
+
+            // Replace pagination (if exists)
+            const newPagination = doc.querySelector('.table-pagination');
+            const currentPagination = document.querySelector('.table-pagination');
+
+            if (newPagination && currentPagination) {
+                currentPagination.innerHTML = newPagination.innerHTML;
+            }
+        })
+        .catch(error => {
+            console.error('Search Error:', error);
+        });
+    }
+
+    // Live Search
+    if (searchInput) {
+        searchInput.addEventListener('input', function () {
+
+            const query = this.value;
+
+            const activeTab = document.querySelector('.tab-pill.active[data-filter]');
+
+            const filterValue = activeTab
+                ? activeTab.getAttribute('data-filter')
+                : 'all';
+
+            fetchData(query, filterValue);
+        });
+    }
+
+    // Filter Tabs
+    tabPills.forEach(pill => {
+
+        pill.addEventListener('click', function () {
+
+            tabPills.forEach(tab => tab.classList.remove('active'));
+            this.classList.add('active');
+
+            const filterValue = this.getAttribute('data-filter');
+            const query = searchInput ? searchInput.value : '';
+
+            fetchData(query, filterValue);
+        });
+
     });
-  }
 
-  tabPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      tabPills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-
-      const filterValue = pill.getAttribute('data-filter');
-      const query = searchInput.value;
-      fetchData(query, filterValue);
-    });
-  });
 });
-
 
 // Toast Alert System
 function showToast(message, type = 'info') {

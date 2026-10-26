@@ -52,10 +52,12 @@ $denied = count(array_filter($rows, fn($r) => strtolower($r['status']) === 'deni
           <input name="from" type="date" value="<?= htmlspecialchars($from) ?>" />
           <input name="to" type="date" value="<?= htmlspecialchars($to) ?>" />
           <select name="status">
-            <option value="">All Statuses</option>
-            <option value="Approved" <?= $status==='Approved'?'selected':''; ?>>Approved</option>
-            <option value="Pending" <?= $status==='Pending'?'selected':''; ?>>Pending</option>
-            <option value="Denied" <?= $status==='Denied'?'selected':''; ?>>Denied</option>
+              <option value="" <?= $status==='all'?'selected':'' ?>>All</option>
+              <option value="Approved" <?= $status==='Approved'?'selected':'' ?>>Approved</option>
+              <option value="Pending" <?= $status==='Pending'?'selected':'' ?>>Pending</option>
+              <option value="Rejected" <?= $status==='Rejected'?'selected':'' ?>>Rejected</option>
+              <!-- <option value="Used" <?= $status==='Used'?'selected':'' ?>>Used</option> -->
+              <option value="Expired" <?= $status==='Expired'?'selected':'' ?>>Expired</option>
           </select>
           <button type="submit" class="btn btn-primary">Apply</button>
         </form>

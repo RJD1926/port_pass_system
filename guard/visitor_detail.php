@@ -113,11 +113,23 @@ $visits = $stmt2->fetchAll(PDO::FETCH_ASSOC);
       <div class="detail-container">
         <?php if($pass): ?>
         <div class="detail-header">
-          <h2>Visitor Pass Detail</h2>
-          <span>Status: <strong class="status <?= strtolower($pass['status']); ?>">
-            <?= htmlspecialchars($pass['status']); ?>
-          </strong></span>
-        </div>
+
+            <button type="button"
+                    class="back-btn"
+                    onclick="history.back();">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+
+            <h2>Visitor Pass Detail</h2>
+
+            <span>
+              Status:
+              <strong class="status <?= strtolower($pass['status']); ?>">
+                <?= htmlspecialchars($pass['status']); ?>
+              </strong>
+            </span>
+
+          </div>
 
         <!-- Visitor Info -->
         <div class="detail-grid">

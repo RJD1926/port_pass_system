@@ -15,7 +15,7 @@ if (isset($_GET['detail_id'])) {
     $id = (int)$_GET['detail_id'];
     $stmt = $conn->prepare("
         SELECT p.pass_number, p.status, p.start_date, p.end_date, 
-               p.check_in, p.check_out, u.name
+              u.name
         FROM passes p
         JOIN users u ON p.visitor_id = u.id
         WHERE p.id = :id
@@ -212,8 +212,8 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                   <th>Visit Details</th>
                   <th>Status</th>
                   <th>Valid Range</th>
-                  <th>Check-In Time</th>
-                  <th>Check-Out Time</th>
+                  <!-- <th>Check-In Time</th> -->
+                  <!-- <th>Check-Out Time</th> -->
                   <th>Action</th>
                 </tr>
               </thead>
@@ -240,8 +240,8 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         echo $pass['end_date'] ? date("M d, Y", strtotime($pass['end_date'])) : 'N/A';
                       ?>
                     </td>
-                    <td><?php echo $pass['check_in'] ?? '—'; ?></td>
-                    <td><?php echo $pass['check_out'] ?? '—'; ?></td>
+                    <!-- <td><?php echo $pass['check_in'] ?? '—'; ?></td> -->
+                    <!-- <td><?php echo $pass['check_out'] ?? '—'; ?></td> -->
                     <td>
                       <div class="action-btns">
                         <button class="icon-action-btn view-btn" onclick="viewPassDetails(<?= $pass['id'] ?>)">
@@ -293,8 +293,8 @@ $all_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
       <div class="detail-item"><span class="label">Status &ensp;  &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp;:  </span><span class="value" id="modal-status"></span></div>
       <div class="detail-item"><span class="label">Visitor  &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &nbsp; &nbsp; &nbsp;:  </span><span class="value" id="modal-visitor"></span></div>
       <div class="detail-item"><span class="label">Valid Dates  &ensp; &ensp; &ensp; &ensp; &ensp; &nbsp;:  </span><span class="value" id="modal-valid-dates"></span></div>
-      <div class="detail-item"><span class="label">Guard Check-In  &ensp; &nbsp;  &nbsp; &nbsp;:  </span><span class="value" id="modal-check-in"></span></div>
-      <div class="detail-item"><span class="label">Guard Check-Out &nbsp; &nbsp; &nbsp;:  </span><span class="value" id="modal-check-out"></span></div>
+      <!-- <div class="detail-item"><span class="label">Guard Check-In  &ensp; &nbsp;  &nbsp; &nbsp;:  </span><span class="value" id="modal-check-in"></span></div> -->
+      <!-- <div class="detail-item"><span class="label">Guard Check-Out &nbsp; &nbsp; &nbsp;:  </span><span class="value" id="modal-check-out"></span></div> -->
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-modal-close">Close</button>

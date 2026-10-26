@@ -1,69 +1,166 @@
 <?php
 require_once '../../visitor/includes/db_connect.php';
 
-$recordsPerPage = 9; // number of rows per page
+$recordsPerPage = 9;
+$search = trim($_GET['search'] ?? '');
 
-// Count total pending records
+/* =========================
+   COUNT TOTAL RECORDS
+========================= */
+
 $countStmt = $conn->prepare("
-    SELECT COUNT(*) 
+    SELECT COUNT(*)
     FROM passes p
     JOIN users u ON p.visitor_id = u.id
     WHERE p.status = 'Pending'
+    AND (
+        :search = ''
+        OR p.pass_number LIKE :searchLike
+        OR u.name LIKE :searchLike
+        OR u.email LIKE :searchLike
+        OR p.destination LIKE :searchLike
+        OR p.purpose LIKE :searchLike
+    )
 ");
+
+$countStmt->bindValue(':search', $search);
+$countStmt->bindValue(':searchLike', "%{$search}%");
 $countStmt->execute();
+
 $totalRecords = $countStmt->fetchColumn();
 $totalPages = $totalRecords > 0 ? ceil($totalRecords / $recordsPerPage) : 1;
 
-// Current page
+/* =========================
+   PAGINATION
+========================= */
+
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-if ($page < 1) $page = 1;
-if ($page > $totalPages) $page = $totalPages;
+
+if ($page < 1) {
+    $page = 1;
+}
+
+if ($page > $totalPages) {
+    $page = $totalPages;
+}
 
 $offset = ($page - 1) * $recordsPerPage;
 
-// Handle Approve/Reject actions via AJAX
+/* =========================
+   APPROVE / REJECT AJAX
+========================= */
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+
     $passId = $_POST['pass_id'];
     $action = $_POST['action'];
 
     try {
+
         if ($action === 'approve') {
+
             $validFrom = $_POST['valid_from'];
             $validTo   = $_POST['valid_to'];
-            $stmt = $conn->prepare("UPDATE passes SET status = 'Approved', start_date = ?, end_date = ? WHERE id = ?");
-            $stmt->execute([$validFrom, $validTo, $passId]);
-            echo json_encode(['success' => true]);
-            exit;
-        } elseif ($action === 'reject') {
-            $reason = $_POST['reason'];
-            $stmt = $conn->prepare("UPDATE passes SET status = 'Rejected', remarks = ? WHERE id = ?");
-            $stmt->execute([$reason, $passId]);
-            echo json_encode(['success' => true]);
+
+            $stmt = $conn->prepare("
+                UPDATE passes
+                SET status='Approved',
+                    start_date=?,
+                    end_date=?
+                WHERE id=?
+            ");
+
+            $stmt->execute([
+                $validFrom,
+                $validTo,
+                $passId
+            ]);
+
+            echo json_encode([
+                'success' => true
+            ]);
             exit;
         }
-    } catch (PDOException $e) {
-        echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+
+        if ($action === 'reject') {
+
+            $reason = $_POST['reason'];
+
+            $stmt = $conn->prepare("
+                UPDATE passes
+                SET status='Rejected',
+                    remarks=?
+                WHERE id=?
+            ");
+
+            $stmt->execute([
+                $reason,
+                $passId
+            ]);
+
+            echo json_encode([
+                'success' => true
+            ]);
+            exit;
+        }
+
+    } catch(PDOException $e){
+
+        echo json_encode([
+            'success' => false,
+            'error' => $e->getMessage()
+        ]);
+
         exit;
     }
 }
 
-// Fetch pending pass requests with LIMIT/OFFSET
+/* =========================
+   FETCH PENDING PASSES
+========================= */
+
 try {
+
     $stmt = $conn->prepare("
-        SELECT p.id, p.pass_number, p.purpose, p.destination, p.start_date, p.end_date, 
-               p.vehicle_number, p.status, p.applied_at,
-               u.name, u.email
+        SELECT
+            p.id,
+            p.pass_number,
+            p.purpose,
+            p.destination,
+            p.start_date,
+            p.end_date,
+            p.vehicle_number,
+            p.status,
+            p.applied_at,
+            u.name,
+            u.email
         FROM passes p
-        JOIN users u ON p.visitor_id = u.id
+        JOIN users u
+            ON p.visitor_id = u.id
         WHERE p.status = 'Pending'
+        AND (
+            :search = ''
+            OR p.pass_number LIKE :searchLike
+            OR u.name LIKE :searchLike
+            OR u.email LIKE :searchLike
+            OR p.destination LIKE :searchLike
+            OR p.purpose LIKE :searchLike
+        )
         ORDER BY p.applied_at DESC
         LIMIT :limit OFFSET :offset
     ");
+
+    $stmt->bindValue(':search', $search);
+    $stmt->bindValue(':searchLike', "%{$search}%");
     $stmt->bindValue(':limit', $recordsPerPage, PDO::PARAM_INT);
     $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+
     $stmt->execute();
+
     $pending_passes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
+
+} catch(PDOException $e){
+
     die("Error fetching pending requests: " . $e->getMessage());
 }
 ?>
@@ -233,16 +330,18 @@ try {
           <div class="table-pagination" style="text-align:center; margin-top:1rem;">
           <div class="pagination-btns" style="display:inline-flex; align-items:center; gap:10px;">
             <?php if ($page > 1): ?>
-              <a class="page-btn" href="?page=<?php echo $page-1; ?>">
-                <i class="fa-solid fa-chevron-left"></i>
+              <a class="page-btn"
+                href="?page=<?php echo $page-1; ?>&search=<?php echo urlencode($search); ?>">
+                  <i class="fa-solid fa-chevron-left"></i>
               </a>
             <?php endif; ?>
 
             <span class="page-info">Page <?php echo $page; ?> of <?php echo $totalPages; ?></span>
 
             <?php if ($page < $totalPages): ?>
-              <a class="page-btn" href="?page=<?php echo $page+1; ?>">
-                <i class="fa-solid fa-chevron-right"></i>
+              <a class="page-btn"
+                href="?page=<?php echo $page+1; ?>&search=<?php echo urlencode($search); ?>">
+                  <i class="fa-solid fa-chevron-right"></i>
               </a>
             <?php endif; ?>
           </div>

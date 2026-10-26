@@ -188,6 +188,15 @@ table tbody tr {
   background: #FFD54F;
   color: #1F2837;
 }
+.badge-expired{
+    background-color: #e2e3e5;
+    color: #495057;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+}
 
 .status.denied {
   background: #F44336;
